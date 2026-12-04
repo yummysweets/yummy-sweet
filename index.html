@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sweet Yummy | Coming Soon</title>
+<title>Sweet Yummy Menu</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -16,162 +16,137 @@
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: linear-gradient(135deg, #fff9fb, #fce8ef, #fff3f7);
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  color: #805867;
+  background: #fff7fa;
+  color: #76515d;
+  font-family: 'Poppins', sans-serif;
 }
 
-.container {
-  width: 90%;
-  max-width: 850px;
-  padding: 70px 25px;
+header {
   text-align: center;
-  position: relative;
-  z-index: 2;
+  padding: 65px 20px 45px;
+  background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
 }
 
-.brand {
-  font-size: 17px;
-  letter-spacing: 8px;
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  letter-spacing: 7px;
   color: #b77f91;
   text-transform: uppercase;
-  margin-bottom: 45px;
-  animation: fadeIn 2s ease both;
+  margin-bottom: 18px;
 }
 
-.flower {
-  font-size: 40px;
-  color: #d69bad;
-  margin-bottom: 20px;
-  display: inline-block;
-  animation: float 4s ease-in-out infinite;
-}
-
-h1 {
-  font-size: clamp(55px, 10vw, 95px);
-  font-weight: 300;
-  line-height: 1;
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 400;
   color: #805867;
-  margin-bottom: 22px;
-  animation: fadeIn 2s ease both;
 }
 
-.subtitle {
-  font-size: 21px;
-  letter-spacing: 2px;
-  color: #a77d8b;
-  margin-bottom: 35px;
-}
-
-.description {
-  font-size: 20px;
-  line-height: 1.8;
-  color: #987986;
-  max-width: 520px;
-  margin: auto;
-}
-
-.line {
-  width: 55px;
-  height: 1px;
-  background: #d9a8b7;
-  margin: 30px auto;
-}
-
-.footer {
-  margin-top: 45px;
+header p {
+  margin-top: 12px;
   font-size: 13px;
-  letter-spacing: 4px;
-  color: #b88c9b;
-  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #b58b99;
 }
 
-.decor {
-  position: absolute;
-  color: #e6b9c6;
-  opacity: .65;
-  animation: float 6s ease-in-out infinite;
-  pointer-events: none;
+.menu-title {
+  text-align: center;
+  padding: 45px 15px 25px;
 }
 
-.decor.one {
-  top: 12%;
-  left: 12%;
-  font-size: 55px;
+.menu-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: #805867;
 }
 
-.decor.two {
-  bottom: 14%;
-  right: 12%;
-  font-size: 65px;
-  animation-delay: 1s;
+.menu-title p {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b58b99;
+  margin-top: 8px;
 }
 
-.decor.three {
-  top: 20%;
-  right: 20%;
-  font-size: 25px;
-  animation-delay: 2s;
+.menu {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px 25px 70px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
 }
 
-.decor.four {
-  bottom: 20%;
-  left: 18%;
-  font-size: 30px;
-  animation-delay: 1.5s;
+.product {
+  background: #ffffff;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
+  transition: transform .35s ease, box-shadow .35s ease;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(8deg);
+.product:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: #fceaf0;
+}
+
+.product-info {
+  text-align: center;
+  padding: 17px 10px 20px;
+}
+
+.product h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: #805867;
+  margin-bottom: 7px;
+}
+
+.price {
+  color: #b77f91;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+footer {
+  background: #f9e8ee;
+  text-align: center;
+  padding: 30px 15px;
+  color: #a77d8b;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
+
+@media(max-width:850px) {
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 15px;
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media(max-width:600px) {
-  .container {
-    padding: 45px 18px;
+@media(max-width:420px) {
+  .menu {
+    gap: 12px;
+    padding: 12px;
   }
 
-  .brand {
-    font-size: 13px;
-    letter-spacing: 5px;
+  .product h3 {
+    font-size: 20px;
   }
 
-  .subtitle {
-    font-size: 17px;
-  }
-
-  .description {
-    font-size: 17px;
-  }
-
-  .decor.one {
-    left: 5%;
-    top: 8%;
-  }
-
-  .decor.two {
-    right: 5%;
-    bottom: 8%;
+  .product-info {
+    padding: 13px 6px 16px;
   }
 }
 </style>
@@ -179,36 +154,168 @@ h1 {
 
 <body>
 
-<div class="decor one">✿</div>
-<div class="decor two">✧</div>
-<div class="decor three">❀</div>
-<div class="decor four">✧</div>
+<header>
+  <div class="logo">Sweet Yummy</div>
+  <h1>Our Sweet Menu</h1>
+  <p>MADE WITH LOVE</p>
+</header>
 
-<main class="container">
+<section class="menu-title">
+  <h2>Discover Our Treats</h2>
+  <p>A LITTLE SWEETNESS FOR EVERY MOMENT</p>
+</section>
 
-  <div class="brand">Sweet Yummy</div>
+<main class="menu">
 
-  <div class="flower">✿</div>
-
-  <h1>Coming Soon</h1>
-
-  <div class="subtitle">
-    Something Beautiful Is Blooming
+  <!-- PRODUCT 1 -->
+  <div class="product">
+    <img src="images/product1.jpg" alt="Product 1">
+    <div class="product-info">
+      <h3>Product Name 1</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
   </div>
 
-  <div class="line"></div>
+  <!-- PRODUCT 2 -->
+  <div class="product">
+    <img src="images/product2.jpg" alt="Product 2">
+    <div class="product-info">
+      <h3>Product Name 2</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
 
-  <p class="description">
-    We are preparing a sweet new experience for you.
-    Get ready for delightful moments, lovely surprises
-    and a little touch of sweetness.
-  </p>
+  <!-- PRODUCT 3 -->
+  <div class="product">
+    <img src="images/product3.jpg" alt="Product 3">
+    <div class="product-info">
+      <h3>Product Name 3</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
 
-  <div class="footer">
-    Made with Love
+  <!-- PRODUCT 4 -->
+  <div class="product">
+    <img src="images/product4.jpg" alt="Product 4">
+    <div class="product-info">
+      <h3>Product Name 4</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 5 -->
+  <div class="product">
+    <img src="images/product5.jpg" alt="Product 5">
+    <div class="product-info">
+      <h3>Product Name 5</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 6 -->
+  <div class="product">
+    <img src="images/product6.jpg" alt="Product 6">
+    <div class="product-info">
+      <h3>Product Name 6</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 7 -->
+  <div class="product">
+    <img src="images/product7.jpg" alt="Product 7">
+    <div class="product-info">
+      <h3>Product Name 7</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 8 -->
+  <div class="product">
+    <img src="images/product8.jpg" alt="Product 8">
+    <div class="product-info">
+      <h3>Product Name 8</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 9 -->
+  <div class="product">
+    <img src="images/product9.jpg" alt="Product 9">
+    <div class="product-info">
+      <h3>Product Name 9</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 10 -->
+  <div class="product">
+    <img src="images/product10.jpg" alt="Product 10">
+    <div class="product-info">
+      <h3>Product Name 10</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 11 -->
+  <div class="product">
+    <img src="images/product11.jpg" alt="Product 11">
+    <div class="product-info">
+      <h3>Product Name 11</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 12 -->
+  <div class="product">
+    <img src="images/product12.jpg" alt="Product 12">
+    <div class="product-info">
+      <h3>Product Name 12</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 13 -->
+  <div class="product">
+    <img src="images/product13.jpg" alt="Product 13">
+    <div class="product-info">
+      <h3>Product Name 13</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 14 -->
+  <div class="product">
+    <img src="images/product14.jpg" alt="Product 14">
+    <div class="product-info">
+      <h3>Product Name 14</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 15 -->
+  <div class="product">
+    <img src="images/product15.jpg" alt="Product 15">
+    <div class="product-info">
+      <h3>Product Name 15</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 16 -->
+  <div class="product">
+    <img src="images/product16.jpg" alt="Product 16">
+    <div class="product-info">
+      <h3>Product Name 16</h3>
+      <div class="price">0.00 ֏</div>
+    </div>
   </div>
 
 </main>
+
+<footer>
+  Sweet Yummy — Made with Love ♡
+</footer>
 
 </body>
 </html>
