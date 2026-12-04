@@ -1,150 +1,311 @@
 
-function mochiImage(p,index) {
-  const shell = p[2];
-  const filling = p[3];
-  const light = p[4];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Yummy Menu</title>
 
-  return `
-  <svg viewBox="0 0 300 300"
-       xmlns="http://www.w3.org/2000/svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
-    <defs>
-      <linearGradient id="dough${index}" x1="0" y1="0" x2=".8" y2="1">
-        <stop offset="0%" stop-color="#fffaf2"/>
-        <stop offset="22%" stop-color="${light}"/>
-        <stop offset="65%" stop-color="${shell}"/>
-        <stop offset="100%" stop-color="${shell}"/>
-      </linearGradient>
-
-      <radialGradient id="inside${index}">
-        <stop offset="0%" stop-color="#fffdf8"/>
-        <stop offset="100%" stop-color="#ead9cd"/>
-      </radialGradient>
-
-      <linearGradient id="cream${index}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${light}"/>
-        <stop offset="100%" stop-color="${filling}"/>
-      </linearGradient>
-
-      <filter id="soft${index}" x="-30%" y="-30%" width="160%" height="170%">
-        <feGaussianBlur stdDeviation="9"/>
-      </filter>
-
-      <filter id="shine${index}">
-        <feGaussianBlur stdDeviation="2"/>
-      </filter>
-    </defs>
-
-    <!-- Soft studio background -->
-    <rect width="300" height="300" fill="#fce9ed"/>
-
-    <ellipse cx="150" cy="248" rx="110" ry="13"
-      fill="#805867" opacity=".19"
-      filter="url(#soft${index})"/>
-
-    <!-- Mochi dough -->
-    <path d="
-      M40 177
-      C35 119 76 57 139 49
-      C202 38 260 89 260 153
-      C263 211 216 241 150 241
-      C83 242 45 220 40 177Z"
-      fill="url(#dough${index})"
-      stroke="#ffffff"
-      stroke-width="2"
-      stroke-opacity=".7"/>
-
-    <!-- Natural dough texture -->
-    <g fill="#ffffff" opacity=".42">
-      <circle cx="88" cy="100" r="2"/>
-      <circle cx="112" cy="76" r="1.5"/>
-      <circle cx="149" cy="65" r="2"/>
-      <circle cx="186" cy="82" r="1.7"/>
-      <circle cx="220" cy="110" r="2"/>
-      <circle cx="72" cy="151" r="1.5"/>
-      <circle cx="231" cy="157" r="1.8"/>
-      <circle cx="105" cy="205" r="1.5"/>
-      <circle cx="198" cy="211" r="2"/>
-    </g>
-
-    <!-- Cut mochi interior -->
-    <path d="
-      M69 177
-      C76 140 113 112 155 112
-      C197 111 233 138 237 175
-      C237 207 199 225 152 225
-      C106 225 74 207 69 177Z"
-      fill="#fff9f1"
-      stroke="#e8d5ca"
-      stroke-width="2"/>
-
-    <path d="
-      M83 177
-      C95 145 122 130 157 131
-      C190 130 217 150 222 177
-      C216 200 188 211 152 211
-      C117 211 91 199 83 177Z"
-      fill="url(#inside${index})"/>
-
-    <!-- Rich flavored filling -->
-    <path d="
-      M105 174
-      C115 150 138 143 160 145
-      C183 145 205 157 209 176
-      C201 194 177 203 151 201
-      C127 200 110 190 105 174Z"
-      fill="url(#cream${index})"/>
-
-    <!-- Glossy filling highlights -->
-    <path d="
-      M120 165
-      C137 151 166 151 186 163"
-      fill="none"
-      stroke="#ffffff"
-      stroke-width="5"
-      stroke-linecap="round"
-      opacity=".55"/>
-
-    <ellipse cx="145" cy="178" rx="28" ry="5"
-      fill="#ffffff" opacity=".12"
-      filter="url(#shine${index})"/>
-
-    <!-- Soft flour dust -->
-    <g fill="#ffffff" opacity=".75">
-      <circle cx="84" cy="126" r="3"/>
-      <circle cx="106" cy="94" r="2"/>
-      <circle cx="145" cy="80" r="2.5"/>
-      <circle cx="183" cy="95" r="2"/>
-      <circle cx="215" cy="127" r="3"/>
-      <circle cx="64" cy="177" r="2"/>
-      <circle cx="235" cy="181" r="2"/>
-    </g>
-
-    <!-- Ingredient accents -->
-    <g id="ingredients${index}">
-      <circle cx="48" cy="224" r="8" fill="${filling}" opacity=".8"/>
-      <circle cx="250" cy="224" r="7" fill="${filling}" opacity=".8"/>
-      <circle cx="264" cy="203" r="4" fill="${light}"/>
-      <circle cx="35" cy="204" r="4" fill="${light}"/>
-    </g>
-
-    <!-- Natural top highlights -->
-    <path d="
-      M76 133
-      C88 91 125 62 165 65"
-      fill="none"
-      stroke="#ffffff"
-      stroke-width="7"
-      opacity=".3"
-      stroke-linecap="round"/>
-
-    <path d="
-      M95 213
-      C119 230 181 232 207 211"
-      fill="none"
-      stroke="#ffffff"
-      stroke-width="3"
-      opacity=".4"/>
-
-  </svg>`;
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+body {
+  background: #fff7fa;
+  color: #76515d;
+  font-family: 'Poppins', sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 65px 20px 45px;
+  background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  letter-spacing: 7px;
+  color: #b77f91;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 400;
+  color: #805867;
+}
+
+header p {
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #b58b99;
+}
+
+.menu-title {
+  text-align: center;
+  padding: 45px 15px 25px;
+}
+
+.menu-title h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: #805867;
+}
+
+.menu-title p {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b58b99;
+  margin-top: 8px;
+}
+
+.menu {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px 25px 70px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.product {
+  background: #ffffff;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.product:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1.9 / 1;
+  background-color: #fceaf0;
+  background-image: url("data:image/webp;base64,REPLACE_WITH_EMBEDDED_IMAGE_DATA");
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  transition: filter .3s ease;
+}
+
+.product:hover .product-image {
+  filter: saturate(1.08);
+}
+
+.product-info {
+  text-align: center;
+  padding: 17px 10px 20px;
+}
+
+.product h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: #805867;
+  margin-bottom: 7px;
+}
+
+.price {
+  color: #b77f91;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+footer {
+  background: #f9e8ee;
+  text-align: center;
+  padding: 30px 15px;
+  color: #a77d8b;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
+
+@media(max-width:850px) {
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 15px;
+  }
+}
+
+@media(max-width:420px) {
+  .menu {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .product h3 {
+    font-size: 20px;
+  }
+
+  .product-info {
+    padding: 13px 6px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Sweet Yummy</div>
+  <h1>Our Sweet Menu</h1>
+  <p>MADE WITH LOVE</p>
+</header>
+
+<section class="menu-title">
+  <h2>Discover Our Treats</h2>
+  <p>A LITTLE SWEETNESS FOR EVERY MOMENT</p>
+</section>
+
+<main class="menu" id="menu">
+
+  <div class="product">
+    <div class="product-image" style="background-position:0% 0%"></div>
+    <div class="product-info">
+      <h3>Caramel</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:33.333% 0%"></div>
+    <div class="product-info">
+      <h3>Blueberry</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:66.667% 0%"></div>
+    <div class="product-info">
+      <h3>Tiramisu</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:100% 0%"></div>
+    <div class="product-info">
+      <h3>Pistachio</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:0% 33.333%"></div>
+    <div class="product-info">
+      <h3>Nutella</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:33.333% 33.333%"></div>
+    <div class="product-info">
+      <h3>Raffaello</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:66.667% 33.333%"></div>
+    <div class="product-info">
+      <h3>Cherry</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:100% 33.333%"></div>
+    <div class="product-info">
+      <h3>Vanil</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:0% 66.667%"></div>
+    <div class="product-info">
+      <h3>Lemon</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:33.333% 66.667%"></div>
+    <div class="product-info">
+      <h3>Pineapple</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:66.667% 66.667%"></div>
+    <div class="product-info">
+      <h3>Oreo</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:100% 66.667%"></div>
+    <div class="product-info">
+      <h3>Berry Mix</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:0% 100%"></div>
+    <div class="product-info">
+      <h3>Bubble Gum</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:33.333% 100%"></div>
+    <div class="product-info">
+      <h3>Strawberry Cheesecake</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:66.667% 100%"></div>
+    <div class="product-info">
+      <h3>Mango Passionfruit</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <div class="product">
+    <div class="product-image" style="background-position:100% 100%"></div>
+    <div class="product-info">
+      <h3>Raspberry Coconut</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Sweet Yummy — Made with Love ♡
+</footer>
+
+</body>
+</html>
