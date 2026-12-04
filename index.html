@@ -1,321 +1,101 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sweet Yummy Menu</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #fff7fa;
-  color: #76515d;
-  font-family: 'Poppins', sans-serif;
-}
-
-header {
+.atm-product-size {
   text-align: center;
-  padding: 65px 20px 45px;
-  background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
-}
-
-.logo {
+  padding: 12px 0 20px;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  letter-spacing: 7px;
-  color: #b77f91;
-  text-transform: uppercase;
-  margin-bottom: 18px;
+  color: #59483a;
 }
 
-header h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 8vw, 76px);
-  font-weight: 400;
-  color: #805867;
-}
-
-header p {
-  margin-top: 12px;
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: #b58b99;
-}
-
-.menu-title {
-  text-align: center;
-  padding: 45px 15px 25px;
-}
-
-.menu-title h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 38px;
-  font-weight: 400;
-  color: #805867;
-}
-
-.menu-title p {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #b58b99;
-  margin-top: 8px;
-}
-
-.menu {
-  max-width: 1150px;
-  margin: auto;
-  padding: 20px 25px 70px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-}
-
-.product {
-  background: #ffffff;
-  border-radius: 5px;
-  overflow: hidden;
-  box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
-  transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.product:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
-}
-
-.product img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+.atm-product-size .image-upload {
+  position: relative;
   display: block;
-  background: #fceaf0;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 14px;
+  cursor: pointer;
 }
 
-.product-info {
-  text-align: center;
-  padding: 17px 10px 20px;
+.atm-product-size .image-upload img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  transition: opacity .3s ease;
 }
 
-.product h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
-  font-weight: 500;
-  color: #805867;
-  margin-bottom: 7px;
+.atm-product-size .image-upload:hover img {
+  opacity: .75;
 }
 
-.price {
-  color: #b77f91;
+.atm-product-size .upload-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(55, 42, 31, .35);
+  color: white;
   font-size: 15px;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity .3s ease;
 }
 
-footer {
-  background: #f9e8ee;
-  text-align: center;
-  padding: 30px 15px;
-  color: #a77d8b;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
+.atm-product-size .image-upload:hover .upload-hint {
+  opacity: 1;
 }
 
-@media(max-width:850px) {
-  .menu {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    padding: 15px;
-  }
-}
-
-@media(max-width:420px) {
-  .menu {
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .product h3 {
-    font-size: 20px;
-  }
-
-  .product-info {
-    padding: 13px 6px 16px;
-  }
+.atm-product-size .size {
+  font-size: 19px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  color: #9b8064;
+  text-transform: uppercase;
 }
 </style>
-</head>
 
-<body>
+<div class="atm-product-size">
 
-<header>
-  <div class="logo">Sweet Yummy</div>
-  <h1>Our Sweet Menu</h1>
-  <p>MADE WITH LOVE</p>
-</header>
+  <label class="image-upload" for="atmImageUpload">
+    <img
+      id="atmProductImage"
+      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1.jpg?v=1796374859"
+      alt="Decorative item"
+    >
+    <span class="upload-hint">CHANGE IMAGE</span>
+  </label>
 
-<section class="menu-title">
-  <h2>Discover Our Treats</h2>
-  <p>A LITTLE SWEETNESS FOR EVERY MOMENT</p>
-</section>
+  <input
+    type="file"
+    id="atmImageUpload"
+    accept="image/*"
+    hidden
+  >
 
-<main class="menu">
+  <div class="size">12 IN</div>
 
-  <!-- Caramel -->
-  <div class="product">
-    <img src="images/product1.jpg" alt="Product 1">
-    <div class="product-info">
-      <h3>Caramel</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
+</div>
 
-  <!-- Blueberry -->
-  <div class="product">
-    <img src="images/product2.jpg" alt="Product 2">
-    <div class="product-info">
-      <h3>Blueberry</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
+<script>
+(function() {
+  const input = document.getElementById('atmImageUpload');
+  const image = document.getElementById('atmProductImage');
 
-  <!-- Tiramisu -->
-  <div class="product">
-    <img src="images/product3.jpg" alt="Product 3">
-    <div class="product-info">
-      <h3>Tiramisu</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
+  if (!input || !image) return;
 
-  <!-- Pistachio -->
-  <div class="product">
-    <img src="images/product4.jpg" alt="Product 4">
-    <div class="product-info">
-      <h3>Pistachio</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
+  input.addEventListener('change', function(event) {
+    const file = event.target.files[0];
 
-  <!-- Nutella -->
-  <div class="product">
-    <img src="images/product5.jpg" alt="Product 5">
-    <div class="product-info">
-      <h3>Nutella</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
+    if (!file || !file.type.startsWith('image/')) return;
 
-  <!-- Raffaello -->
-  <div class="product">
-    <img src="images/product6.jpg" alt="Product 6">
-    <div class="product-info">
-      <h3>Raffaello</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
+    const reader = new FileReader();
 
-  <!-- PRODUCT 7 -->
-  <div class="product">
-    <img src="images/product7.jpg" alt="Product 7">
-    <div class="product-info">
-      <h3>Cherry</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
+    reader.onload = function(e) {
+      image.src = e.target.result;
+    };
 
-  <!-- PRODUCT 8 -->
-  <div class="product">
-    <img src="images/product8.jpg" alt="Product 8">
-    <div class="product-info">
-      <h3>Vanil</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 9 -->
-  <div class="product">
-    <img src="images/product9.jpg" alt="Product 9">
-    <div class="product-info">
-      <h3>Lemon </h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 10 -->
-  <div class="product">
-    <img src="images/product10.jpg" alt="Product 10">
-    <div class="product-info">
-      <h3>Pineapple</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 11 -->
-  <div class="product">
-    <img src="images/product11.jpg" alt="Product 11">
-    <div class="product-info">
-      <h3>Oreo</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 12 -->
-  <div class="product">
-    <img src="<p><img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1.jpg?v=1796374859" alt=""></p> alt="Product 12">
-    <div class="product-info">
-      <h3>Berry Mix</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 13 -->
-  <div class="product">
-    <img src="images/product13.jpg" alt="Product 13">
-    <div class="product-info">
-      <h3>Bubble Gum</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 14 -->
-  <div class="product">
-    <img src="images/product14.jpg" alt="Product 14">
-    <div class="product-info">
-      <h3>Strawberry Cheesecake</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 15 -->
-  <div class="product">
-    <img src="images/product15.jpg" alt="Product 15">
-    <div class="product-info">
-      <h3>Product Name 15</h3>
-      <div class="price">0.00 ֏</div>
-    </div>
-  </div>
-
-  <!-- PRODUCT 16 -->
-  <div class="product">
-    <img src="images/product16.jpg" alt="Product 16">
-    <div class="product-info">
-      <h3>Product Name 16</h3>
-      <div class="price">0.00 ֏</div>
-    </div>
-  </div>
-
-</main>
-
-<footer>
-  Sweet Yummy — Made with Love ♡
-</footer>
-
-</body>
-</html>
+    reader.readAsDataURL(file);
+  });
+})();
+</script>
