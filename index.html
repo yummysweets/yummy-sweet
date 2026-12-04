@@ -25,8 +25,6 @@ header {
   text-align: center;
   padding: 65px 20px 45px;
   background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
-  position: relative;
-  overflow: hidden;
 }
 
 .logo {
@@ -48,7 +46,7 @@ header h1 {
 header p {
   margin-top: 12px;
   font-size: 13px;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   color: #b58b99;
 }
 
@@ -81,24 +79,23 @@ header p {
 }
 
 .product {
-  background: white;
-  border-radius: 9px;
+  background: #ffffff;
+  border-radius: 5px;
   overflow: hidden;
   box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
   transition: transform .35s ease, box-shadow .35s ease;
-  animation: appear .7s ease both;
 }
 
 .product:hover {
   transform: translateY(-7px);
-  box-shadow: 0 12px 28px rgba(170, 115, 135, .17);
+  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
 }
 
 .product-image {
   position: relative;
+  cursor: pointer;
   display: block;
   overflow: hidden;
-  cursor: pointer;
 }
 
 .product img {
@@ -107,10 +104,10 @@ header p {
   object-fit: cover;
   display: block;
   background: #fceaf0;
-  transition: transform .5s ease;
+  transition: transform .4s ease;
 }
 
-.product:hover img {
+.product-image:hover img {
   transform: scale(1.05);
 }
 
@@ -120,7 +117,7 @@ header p {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(118, 81, 93, .35);
+  background: rgba(118, 81, 93, .30);
   color: white;
   font-size: 12px;
   letter-spacing: 2px;
@@ -133,10 +130,6 @@ header p {
   opacity: 1;
 }
 
-.upload-input {
-  display: none;
-}
-
 .product-info {
   text-align: center;
   padding: 17px 10px 20px;
@@ -147,34 +140,22 @@ header p {
   font-size: 23px;
   font-weight: 500;
   color: #805867;
-  margin-bottom: 5px;
+  margin-bottom: 7px;
 }
 
 .price {
-  color: #d77f96;
+  color: #b77f91;
   font-size: 15px;
   letter-spacing: 1px;
 }
 
 footer {
-  background: linear-gradient(135deg, #f9e8ee, #f7dce5);
+  background: #f9e8ee;
   text-align: center;
   padding: 30px 15px;
   color: #a77d8b;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  letter-spacing: 1px;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  font-size: 18px;
 }
 
 @media(max-width:850px) {
@@ -223,25 +204,25 @@ footer {
 
 <script>
 const products = [
-  ["Caramel", "900 ֏", "images/mochi-caramel.jpg"],
-  ["Blueberry", "900 ֏", "images/mochi-blueberry.jpg"],
-  ["Tiramisu", "900 ֏", "images/mochi-tiramisu.jpg"],
-  ["Pistachio", "900 ֏", "images/mochi-pistachio.jpg"],
+  ["Caramel", "900 ֏", "mochi,caramel"],
+  ["Blueberry", "900 ֏", "mochi,blueberry"],
+  ["Tiramisu", "900 ֏", "mochi,tiramisu"],
+  ["Pistachio", "900 ֏", "mochi,pistachio"],
 
-  ["Nutella", "900 ֏", "images/mochi-nutella.jpg"],
-  ["Raffaello", "900 ֏", "images/mochi-raffaello.jpg"],
-  ["Cherry", "700 ֏", "images/mochi-cherry.jpg"],
-  ["Vanil", "700 ֏", "images/mochi-vanilla.jpg"],
+  ["Nutella", "900 ֏", "mochi,chocolate,hazelnut"],
+  ["Raffaello", "900 ֏", "mochi,coconut"],
+  ["Cherry", "700 ֏", "mochi,cherry"],
+  ["Vanil", "700 ֏", "mochi,vanilla"],
 
-  ["Lemon", "700 ֏", "images/mochi-lemon.jpg"],
-  ["Pineapple", "700 ֏", "images/mochi-pineapple.jpg"],
-  ["Oreo", "700 ֏", "images/mochi-oreo.jpg"],
-  ["Berry Mix", "700 ֏", "images/mochi-berrymix.jpg"],
+  ["Lemon", "700 ֏", "mochi,lemon"],
+  ["Pineapple", "700 ֏", "mochi,pineapple"],
+  ["Oreo", "700 ֏", "mochi,oreo,cookies"],
+  ["Berry Mix", "700 ֏", "mochi,mixed,berries"],
 
-  ["Bubble Gum", "700 ֏", "images/mochi-bubblegum.jpg"],
-  ["Strawberry Cheesecake", "700 ֏", "images/mochi-strawberry.jpg"],
-  ["Mango Passionfruit", "700 ֏", "images/mochi-mango.jpg"],
-  ["Raspberry Coconut", "700 ֏", "images/mochi-raspberry.jpg"]
+  ["Bubble Gum", "700 ֏", "pink,mochi,sweet"],
+  ["Strawberry Cheesecake", "700 ֏", "mochi,strawberry,cheesecake"],
+  ["Mango Passionfruit", "700 ֏", "mochi,mango,passionfruit"],
+  ["Raspberry Coconut", "700 ֏", "mochi,raspberry,coconut"]
 ];
 
 const menu = document.getElementById("menu");
@@ -252,22 +233,25 @@ products.forEach((product, index) => {
   const card = document.createElement("div");
   card.className = "product";
 
+  const imageURL =
+    "https://loremflickr.com/700/700/" +
+    product[2] + "?lock=" + number;
+
   card.innerHTML = `
     <label class="product-image" for="upload-${number}">
       <img
         id="image-${number}"
-        src="${product[2]}"
+        src="${imageURL}"
         alt="${product[0]} Mochi"
-        onerror="this.style.opacity='.25'"
       >
       <span class="upload-text">CHANGE IMAGE</span>
     </label>
 
     <input
-      class="upload-input"
       type="file"
       id="upload-${number}"
       accept="image/*"
+      hidden
     >
 
     <div class="product-info">
@@ -290,7 +274,6 @@ products.forEach((product, index) => {
 
     reader.onload = function(e) {
       img.src = e.target.result;
-      img.style.opacity = "1";
     };
 
     reader.readAsDataURL(file);
@@ -300,3 +283,4 @@ products.forEach((product, index) => {
 
 </body>
 </html>
+
