@@ -82,52 +82,33 @@ header p {
   background: #ffffff;
   border-radius: 5px;
   overflow: hidden;
-  box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
+  box-shadow: 0 5px 22px rgba(170,115,135,.08);
   transition: transform .35s ease, box-shadow .35s ease;
 }
 
 .product:hover {
   transform: translateY(-7px);
-  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
+  box-shadow: 0 12px 28px rgba(170,115,135,.15);
 }
 
 .product-image {
   position: relative;
-  cursor: pointer;
-  display: block;
   overflow: hidden;
-}
-
-.product img {
-  width: 100%;
   aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-  background: #fceaf0;
-  transition: transform .4s ease;
-}
-
-.product-image:hover img {
-  transform: scale(1.05);
-}
-
-.upload-text {
-  position: absolute;
-  inset: 0;
+  background: linear-gradient(145deg,#fff0f4,#f8dce5);
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: rgba(118, 81, 93, .30);
-  color: white;
-  font-size: 12px;
-  letter-spacing: 2px;
-  opacity: 0;
-  transition: opacity .3s ease;
-  pointer-events: none;
+  justify-content: center;
 }
 
-.product-image:hover .upload-text {
-  opacity: 1;
+.product-image svg {
+  width: 100%;
+  height: 100%;
+  transition: transform .5s ease;
+}
+
+.product:hover .product-image svg {
+  transform: scale(1.07);
 }
 
 .product-info {
@@ -160,7 +141,7 @@ footer {
 
 @media(max-width:850px) {
   .menu {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
     gap: 16px;
     padding: 15px;
   }
@@ -204,56 +185,130 @@ footer {
 
 <script>
 const products = [
-  ["Caramel", "900 ֏", "mochi,caramel"],
-  ["Blueberry", "900 ֏", "mochi,blueberry"],
-  ["Tiramisu", "900 ֏", "mochi,tiramisu"],
-  ["Pistachio", "900 ֏", "mochi,pistachio"],
-
-  ["Nutella", "900 ֏", "mochi,chocolate,hazelnut"],
-  ["Raffaello", "900 ֏", "mochi,coconut"],
-  ["Cherry", "700 ֏", "mochi,cherry"],
-  ["Vanil", "700 ֏", "mochi,vanilla"],
-
-  ["Lemon", "700 ֏", "mochi,lemon"],
-  ["Pineapple", "700 ֏", "mochi,pineapple"],
-  ["Oreo", "700 ֏", "mochi,oreo,cookies"],
-  ["Berry Mix", "700 ֏", "mochi,mixed,berries"],
-
-  ["Bubble Gum", "700 ֏", "pink,mochi,sweet"],
-  ["Strawberry Cheesecake", "700 ֏", "mochi,strawberry,cheesecake"],
-  ["Mango Passionfruit", "700 ֏", "mochi,mango,passionfruit"],
-  ["Raspberry Coconut", "700 ֏", "mochi,raspberry,coconut"]
+  ["Caramel","900 ֏","#d99a55","#a85e28","#f3c68c"],
+  ["Blueberry","900 ֏","#b69acb","#542d77","#ded0ec"],
+  ["Tiramisu","900 ֏","#a87555","#56301f","#d9ad8c"],
+  ["Pistachio","900 ֏","#a5b76d","#627a35","#d9e5ae"],
+  ["Nutella","900 ֏","#966044","#4d2518","#d4a17b"],
+  ["Raffaello","900 ֏","#f1e4d3","#ffffff","#fff8e9"],
+  ["Cherry","700 ֏","#ed9aab","#a51e43","#ffd0d9"],
+  ["Vanil","700 ֏","#eee0bd","#d6b77c","#fff5dc"],
+  ["Lemon","700 ֏","#f4d36b","#d4a51c","#fff0a9"],
+  ["Pineapple","700 ֏","#edc15c","#d68b20","#ffe3a0"],
+  ["Oreo","700 ֏","#a58b79","#49352e","#d9c4b1"],
+  ["Berry Mix","700 ֏","#dc91ad","#8d315a","#f5bfd1"],
+  ["Bubble Gum","700 ֏","#e9a5cf","#cf609e","#f9d5ec"],
+  ["Strawberry Cheesecake","700 ֏","#f0b1b6","#c83d59","#ffe1df"],
+  ["Mango Passionfruit","700 ֏","#f4bd51","#e18a19","#ffe19a"],
+  ["Raspberry Coconut","700 ֏","#e9a5bb","#b72d5b","#f9d7e2"]
 ];
+
+function mochiImage(p,index) {
+  const base = p[2];
+  const filling = p[3];
+  const light = p[4];
+
+  return `
+  <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="shell${index}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${light}"/>
+        <stop offset="55%" stop-color="${base}"/>
+        <stop offset="100%" stop-color="${base}"/>
+      </linearGradient>
+      <radialGradient id="cream${index}">
+        <stop offset="0%" stop-color="#fffdf7"/>
+        <stop offset="100%" stop-color="#f4e5df"/>
+      </radialGradient>
+      <filter id="shadow${index}" x="-30%" y="-30%" width="160%" height="170%">
+        <feGaussianBlur stdDeviation="8"/>
+      </filter>
+    </defs>
+
+    <ellipse cx="150" cy="239" rx="105" ry="15"
+      fill="#986c78" opacity=".18" filter="url(#shadow${index})"/>
+
+    <ellipse cx="150" cy="237" rx="103" ry="12"
+      fill="#b77f91" opacity=".13"/>
+
+    <!-- Mochi body -->
+    <path d="M48 177
+      C38 130 70 66 133 54
+      C193 39 251 83 258 143
+      C266 200 224 232 153 235
+      C87 239 53 218 48 177Z"
+      fill="url(#shell${index})"
+      stroke="#ffffff" stroke-opacity=".65" stroke-width="3"/>
+
+    <!-- Cut opening -->
+    <path d="M72 175
+      C85 127 123 107 164 111
+      C204 114 231 140 232 171
+      C231 205 194 219 151 216
+      C110 215 79 202 72 175Z"
+      fill="#fff4e9"/>
+
+    <path d="M84 175
+      C96 143 125 130 159 133
+      C194 134 218 151 219 174
+      C217 195 187 205 152 203
+      C118 203 92 193 84 175Z"
+      fill="url(#cream${index})"/>
+
+    <!-- Flavored filling -->
+    <path d="M105 172
+      C115 150 137 145 158 147
+      C179 148 201 158 204 176
+      C198 193 173 199 150 197
+      C127 196 108 188 105 172Z"
+      fill="${filling}"/>
+
+    <path d="M120 164
+      C139 151 174 154 187 167"
+      fill="none" stroke="#ffffff"
+      stroke-width="5" opacity=".45" stroke-linecap="round"/>
+
+    <!-- Powder and details -->
+    <g fill="#fffdf7" opacity=".85">
+      <circle cx="95" cy="92" r="3"/>
+      <circle cx="120" cy="76" r="2.5"/>
+      <circle cx="151" cy="65" r="3"/>
+      <circle cx="185" cy="81" r="2.5"/>
+      <circle cx="214" cy="105" r="3"/>
+      <circle cx="72" cy="144" r="2.5"/>
+      <circle cx="230" cy="150" r="2.5"/>
+      <circle cx="107" cy="112" r="2"/>
+      <circle cx="197" cy="119" r="2"/>
+    </g>
+
+    <path d="M78 143 C83 99 122 72 160 72"
+      stroke="#ffffff" stroke-width="5"
+      fill="none" opacity=".3" stroke-linecap="round"/>
+
+    <!-- Ingredient decorations -->
+    <g fill="${filling}" opacity=".85">
+      <circle cx="62" cy="224" r="7"/>
+      <circle cx="237" cy="221" r="6"/>
+      <circle cx="248" cy="197" r="4"/>
+    </g>
+
+    <g fill="#ffffff" opacity=".8">
+      <circle cx="58" cy="223" r="2"/>
+      <circle cx="233" cy="219" r="2"/>
+    </g>
+  </svg>`;
+}
 
 const menu = document.getElementById("menu");
 
-products.forEach((product, index) => {
-  const number = index + 1;
-
+products.forEach((product,index) => {
   const card = document.createElement("div");
   card.className = "product";
 
-  const imageURL =
-    "https://loremflickr.com/700/700/" +
-    product[2] + "?lock=" + number;
-
   card.innerHTML = `
-    <label class="product-image" for="upload-${number}">
-      <img
-        id="image-${number}"
-        src="${imageURL}"
-        alt="${product[0]} Mochi"
-      >
-      <span class="upload-text">CHANGE IMAGE</span>
-    </label>
-
-    <input
-      type="file"
-      id="upload-${number}"
-      accept="image/*"
-      hidden
-    >
-
+    <div class="product-image">
+      ${mochiImage(product,index)}
+    </div>
     <div class="product-info">
       <h3>${product[0]}</h3>
       <div class="price">${product[1]}</div>
@@ -261,23 +316,6 @@ products.forEach((product, index) => {
   `;
 
   menu.appendChild(card);
-
-  const input = card.querySelector("input");
-  const img = card.querySelector("img");
-
-  input.addEventListener("change", function(event) {
-    const file = event.target.files[0];
-
-    if (!file || !file.type.startsWith("image/")) return;
-
-    const reader = new FileReader();
-
-    reader.onload = function(e) {
-      img.src = e.target.result;
-    };
-
-    reader.readAsDataURL(file);
-  });
 });
 </script>
 
