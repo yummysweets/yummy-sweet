@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sweet Mochi Menu</title>
+<title>Sweet Yummy Menu</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
@@ -25,6 +25,8 @@ header {
   text-align: center;
   padding: 65px 20px 45px;
   background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
+  position: relative;
+  overflow: hidden;
 }
 
 .logo {
@@ -46,7 +48,7 @@ header h1 {
 header p {
   margin-top: 12px;
   font-size: 13px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   color: #b58b99;
 }
 
@@ -79,24 +81,24 @@ header p {
 }
 
 .product {
-  background: #ffffff;
-  border-radius: 5px;
+  background: white;
+  border-radius: 9px;
   overflow: hidden;
   box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
   transition: transform .35s ease, box-shadow .35s ease;
+  animation: appear .7s ease both;
 }
 
 .product:hover {
   transform: translateY(-7px);
-  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
+  box-shadow: 0 12px 28px rgba(170, 115, 135, .17);
 }
 
-/* IMAGE UPLOAD */
 .product-image {
   position: relative;
-  cursor: pointer;
   display: block;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .product img {
@@ -105,11 +107,11 @@ header p {
   object-fit: cover;
   display: block;
   background: #fceaf0;
-  transition: opacity .3s ease;
+  transition: transform .5s ease;
 }
 
-.product-image:hover img {
-  opacity: .75;
+.product:hover img {
+  transform: scale(1.05);
 }
 
 .upload-text {
@@ -118,7 +120,7 @@ header p {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(118, 81, 93, .30);
+  background: rgba(118, 81, 93, .35);
   color: white;
   font-size: 12px;
   letter-spacing: 2px;
@@ -131,6 +133,10 @@ header p {
   opacity: 1;
 }
 
+.upload-input {
+  display: none;
+}
+
 .product-info {
   text-align: center;
   padding: 17px 10px 20px;
@@ -141,22 +147,34 @@ header p {
   font-size: 23px;
   font-weight: 500;
   color: #805867;
-  margin-bottom: 7px;
+  margin-bottom: 5px;
 }
 
 .price {
-  color: #b77f91;
+  color: #d77f96;
   font-size: 15px;
   letter-spacing: 1px;
 }
 
 footer {
-  background: #f9e8ee;
+  background: linear-gradient(135deg, #f9e8ee, #f7dce5);
   text-align: center;
   padding: 30px 15px;
   color: #a77d8b;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media(max-width:850px) {
@@ -197,79 +215,87 @@ footer {
   <p>A LITTLE SWEETNESS FOR EVERY MOMENT</p>
 </section>
 
-<main class="menu">
-
-<script>
-const products = [
-  ["Caramel", "900 ֏"],
-  ["Blueberry", "900 ֏"],
-  ["Tiramisu", "900 ֏"],
-  ["Pistachio", "900 ֏"],
-  ["Nutella", "900 ֏"],
-  ["Raffaello", "900 ֏"],
-  ["Cherry", "700 ֏"],
-  ["Vanil", "700 ֏"],
-  ["Lemon", "700 ֏"],
-  ["Pineapple", "700 ֏"],
-  ["Oreo", "700 ֏"],
-  ["Berry Mix", "700 ֏"],
-  ["Bubble Gum", "700 ֏"],
-  ["Strawberry Cheesecake", "700 ֏"],
-  ["Mango Passionfruit", "700 ֏"],
-  ["Raspberry Coconut", "700 ֏"]
-];
-
-products.forEach((product, index) => {
-  const number = index + 1;
-
-  document.write(`
-    <div class="product">
-      <label class="product-image" for="upload-${number}">
-        <img
-          id="image-${number}"
-          src="images/product${number}.jpg"
-          alt="${product[0]}"
-        >
-        <span class="upload-text">CHANGE IMAGE</span>
-      </label>
-
-      <input
-        type="file"
-        id="upload-${number}"
-        accept="image/*"
-        hidden
-        onchange="changeImage(event, ${number})"
-      >
-
-      <div class="product-info">
-        <h3>${product[0]}</h3>
-        <div class="price">${product[1]}</div>
-      </div>
-    </div>
-  `);
-});
-</script>
-
-</main>
+<main class="menu" id="menu"></main>
 
 <footer>
   Sweet Yummy — Made with Love ♡
 </footer>
 
 <script>
-function changeImage(event, number) {
-  const file = event.target.files[0];
+const products = [
+  ["Caramel", "900 ֏", "images/mochi-caramel.jpg"],
+  ["Blueberry", "900 ֏", "images/mochi-blueberry.jpg"],
+  ["Tiramisu", "900 ֏", "images/mochi-tiramisu.jpg"],
+  ["Pistachio", "900 ֏", "images/mochi-pistachio.jpg"],
 
-  if (!file || !file.type.startsWith("image/")) return;
+  ["Nutella", "900 ֏", "images/mochi-nutella.jpg"],
+  ["Raffaello", "900 ֏", "images/mochi-raffaello.jpg"],
+  ["Cherry", "700 ֏", "images/mochi-cherry.jpg"],
+  ["Vanil", "700 ֏", "images/mochi-vanilla.jpg"],
 
-  const reader = new FileReader();
+  ["Lemon", "700 ֏", "images/mochi-lemon.jpg"],
+  ["Pineapple", "700 ֏", "images/mochi-pineapple.jpg"],
+  ["Oreo", "700 ֏", "images/mochi-oreo.jpg"],
+  ["Berry Mix", "700 ֏", "images/mochi-berrymix.jpg"],
 
-  reader.onload = function(e) {
-    document.getElementById("image-" + number).src = e.target.result;
-  };
+  ["Bubble Gum", "700 ֏", "images/mochi-bubblegum.jpg"],
+  ["Strawberry Cheesecake", "700 ֏", "images/mochi-strawberry.jpg"],
+  ["Mango Passionfruit", "700 ֏", "images/mochi-mango.jpg"],
+  ["Raspberry Coconut", "700 ֏", "images/mochi-raspberry.jpg"]
+];
 
-  reader.readAsDataURL(file);
-}
+const menu = document.getElementById("menu");
+
+products.forEach((product, index) => {
+  const number = index + 1;
+
+  const card = document.createElement("div");
+  card.className = "product";
+
+  card.innerHTML = `
+    <label class="product-image" for="upload-${number}">
+      <img
+        id="image-${number}"
+        src="${product[2]}"
+        alt="${product[0]} Mochi"
+        onerror="this.style.opacity='.25'"
+      >
+      <span class="upload-text">CHANGE IMAGE</span>
+    </label>
+
+    <input
+      class="upload-input"
+      type="file"
+      id="upload-${number}"
+      accept="image/*"
+    >
+
+    <div class="product-info">
+      <h3>${product[0]}</h3>
+      <div class="price">${product[1]}</div>
+    </div>
+  `;
+
+  menu.appendChild(card);
+
+  const input = card.querySelector("input");
+  const img = card.querySelector("img");
+
+  input.addEventListener("change", function(event) {
+    const file = event.target.files[0];
+
+    if (!file || !file.type.startsWith("image/")) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      img.src = e.target.result;
+      img.style.opacity = "1";
+    };
+
+    reader.readAsDataURL(file);
+  });
+});
 </script>
 
 </body>
