@@ -1,1 +1,214 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Yummy | Coming Soon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff9fb, #fce8ef, #fff3f7);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #805867;
+}
+
+.container {
+  width: 90%;
+  max-width: 850px;
+  padding: 70px 25px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  font-size: 17px;
+  letter-spacing: 8px;
+  color: #b77f91;
+  text-transform: uppercase;
+  margin-bottom: 45px;
+  animation: fadeIn 2s ease both;
+}
+
+.flower {
+  font-size: 40px;
+  color: #d69bad;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: float 4s ease-in-out infinite;
+}
+
+h1 {
+  font-size: clamp(55px, 10vw, 95px);
+  font-weight: 300;
+  line-height: 1;
+  color: #805867;
+  margin-bottom: 22px;
+  animation: fadeIn 2s ease both;
+}
+
+.subtitle {
+  font-size: 21px;
+  letter-spacing: 2px;
+  color: #a77d8b;
+  margin-bottom: 35px;
+}
+
+.description {
+  font-size: 20px;
+  line-height: 1.8;
+  color: #987986;
+  max-width: 520px;
+  margin: auto;
+}
+
+.line {
+  width: 55px;
+  height: 1px;
+  background: #d9a8b7;
+  margin: 30px auto;
+}
+
+.footer {
+  margin-top: 45px;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #b88c9b;
+  text-transform: uppercase;
+}
+
+.decor {
+  position: absolute;
+  color: #e6b9c6;
+  opacity: .65;
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.decor.one {
+  top: 12%;
+  left: 12%;
+  font-size: 55px;
+}
+
+.decor.two {
+  bottom: 14%;
+  right: 12%;
+  font-size: 65px;
+  animation-delay: 1s;
+}
+
+.decor.three {
+  top: 20%;
+  right: 20%;
+  font-size: 25px;
+  animation-delay: 2s;
+}
+
+.decor.four {
+  bottom: 20%;
+  left: 18%;
+  font-size: 30px;
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(8deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:600px) {
+  .container {
+    padding: 45px 18px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 5px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+  }
+
+  .description {
+    font-size: 17px;
+  }
+
+  .decor.one {
+    left: 5%;
+    top: 8%;
+  }
+
+  .decor.two {
+    right: 5%;
+    bottom: 8%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor one">✿</div>
+<div class="decor two">✧</div>
+<div class="decor three">❀</div>
+<div class="decor four">✧</div>
+
+<main class="container">
+
+  <div class="brand">Sweet Yummy</div>
+
+  <div class="flower">✿</div>
+
+  <h1>Coming Soon</h1>
+
+  <div class="subtitle">
+    Something Beautiful Is Blooming
+  </div>
+
+  <div class="line"></div>
+
+  <p class="description">
+    We are preparing a sweet new experience for you.
+    Get ready for delightful moments, lovely surprises
+    and a little touch of sweetness.
+  </p>
+
+  <div class="footer">
+    Made with Love
+  </div>
+
+</main>
+
+</body>
+</html>
