@@ -7,7 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
 
 body {
   background: #fff7fa;
@@ -74,29 +78,29 @@ header p {
 
 .product {
   background: #ffffff;
-  border-radius: 8px;
-  overflow: hidden; /* Սա ապահովում է, որ նկարի մեծացումը դուրս չգա շրջանակից */
+  border-radius: 12px;
+  overflow: hidden;
   box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
   transition: transform .35s ease, box-shadow .35s ease;
 }
 
 .product:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
 }
 
-/* ՆԿԱՐՆԵՐԻ ՀԻՄՆԱԿԱՆ ՈՃԸ */
+/* ՆԿԱՐՆԵՐԻ ԻԴԵԱԼԱԿԱՆ ՈՃԸ */
 .product-image {
   width: 100%;
-  aspect-ratio: 1 / 1; /* Քառակուսի նկարներ (եթե ուղղանկյուն եք ուզում, գրեք 4 / 3) */
-  object-fit: cover; /* Նկարը լցնում է տարածքը՝ առանց ձգվելու կամ աղավաղվելու */
+  aspect-ratio: 1 / 1; /* Քառակուսի ձևաչափ (շատ գեղեցիկ է մենյուի համար) */
+  object-fit: cover; /* Նկարը լցնում է շրջանակը՝ առանց ձգվելու */
   display: block;
   transition: transform .5s ease, filter .3s ease;
 }
 
 .product:hover .product-image {
-  transform: scale(1.05); /* Մկնիկը պահելիս նկարը գեղեցիկ մեծանում է */
-  filter: saturate(1.08);
+  transform: scale(1.06); /* Մկնիկը պահելիս նկարը գեղեցիկ մեծանում է */
+  filter: saturate(1.1);
 }
 
 .product-info {
@@ -107,7 +111,7 @@ header p {
 .product h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
-  font-weight: 500;
+  font-weight: 600;
   color: #805867;
   margin-bottom: 8px;
 }
@@ -126,9 +130,10 @@ footer {
   color: #a77d8b;
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
+  letter-spacing: 1px;
 }
 
-/* Հեռախոսների և պլանշետների համար */
+/* Ադապտիվ դիզայն (Հեռախոսների և պլանշետների համար) */
 @media(max-width:1024px) {
   .menu { grid-template-columns: repeat(3, 1fr); }
 }
@@ -158,8 +163,6 @@ footer {
 
 <main class="menu" id="menu">
 
-  <!-- ՈՒՇԱԴՐՈՒԹՅՈՒՆ. src="images/..." հատվածում գրեք ձեր նկարի իրական անունը -->
-  
   <div class="product">
     <img src="images/caramel.jpg" alt="Caramel" class="product-image">
     <div class="product-info">
@@ -224,7 +227,6 @@ footer {
     </div>
   </div>
 
-  <!-- Մնացած ապրանքները նույն տրամաբանությամբ՝ փոխելով միայն src="images/ձեր_նկարը.jpg" հատվածը -->
   <div class="product">
     <img src="images/lemon.jpg" alt="Lemon" class="product-image">
     <div class="product-info">
