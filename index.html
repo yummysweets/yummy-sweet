@@ -79,8 +79,8 @@ header p {
 
 .product {
   background: #ffffff;
-  border-radius: 5px;
-  overflow: hidden;
+  border-radius: 8px;
+  overflow: hidden; /* Պարտադիր է, որպեսզի նկարի zoom-ը դուրս չգա շրջանակից */
   box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
   transition: transform .35s ease, box-shadow .35s ease;
 }
@@ -90,37 +90,38 @@ header p {
   box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
 }
 
+/* ՆՈՐ ՈՃ ՆԿԱՐՆԵՐԻ ՀԱՄԱՐ */
 .product-image {
   width: 100%;
-  aspect-ratio: 1.9 / 1;
-  background-color: #fceaf0;
-  background-image: url("data:image/webp;base64,REPLACE_WITH_EMBEDDED_IMAGE_DATA");
-  background-size: 400% 400%;
-  background-repeat: no-repeat;
-  transition: filter .3s ease;
+  aspect-ratio: 1 / 1; /* Քառակուսի ձևաչափ (կարող եք փոխել 4/3-ի, եթե ուղղանկյուն եք ուզում) */
+  object-fit: cover; /* Նկարը լցնում է տարածքը՝ առանց ձգվելու */
+  display: block;
+  transition: transform .5s ease, filter .3s ease;
 }
 
 .product:hover .product-image {
+  transform: scale(1.05); /* Նկարը մի փոքր մեծանում է hover-ի ժամանակ */
   filter: saturate(1.08);
 }
 
 .product-info {
   text-align: center;
-  padding: 17px 10px 20px;
+  padding: 20px 15px 25px;
 }
 
 .product h3 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 500;
   color: #805867;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .price {
   color: #b77f91;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 1px;
+  font-weight: 500;
 }
 
 footer {
@@ -130,6 +131,13 @@ footer {
   color: #a77d8b;
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
+}
+
+/* Ադապտիվ դիզայն (Responsive) */
+@media(max-width:1024px) {
+  .menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media(max-width:850px) {
@@ -151,7 +159,7 @@ footer {
   }
 
   .product-info {
-    padding: 13px 6px 16px;
+    padding: 13px 8px 16px;
   }
 }
 </style>
@@ -172,8 +180,9 @@ footer {
 
 <main class="menu" id="menu">
 
+  <!-- Օրինակ՝ ինչպես դնել ձեր նկարը: Փոխարինեք src-ի հղումը ձեր նկարի ճանապարհով -->
   <div class="product">
-    <div class="product-image" style="background-position:0% 0%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Caramel" alt="Caramel" class="product-image">
     <div class="product-info">
       <h3>Caramel</h3>
       <div class="price">900 ֏</div>
@@ -181,7 +190,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:33.333% 0%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Blueberry" alt="Blueberry" class="product-image">
     <div class="product-info">
       <h3>Blueberry</h3>
       <div class="price">900 ֏</div>
@@ -189,7 +198,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:66.667% 0%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Tiramisu" alt="Tiramisu" class="product-image">
     <div class="product-info">
       <h3>Tiramisu</h3>
       <div class="price">900 ֏</div>
@@ -197,7 +206,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:100% 0%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Pistachio" alt="Pistachio" class="product-image">
     <div class="product-info">
       <h3>Pistachio</h3>
       <div class="price">900 ֏</div>
@@ -205,7 +214,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:0% 33.333%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Nutella" alt="Nutella" class="product-image">
     <div class="product-info">
       <h3>Nutella</h3>
       <div class="price">900 ֏</div>
@@ -213,7 +222,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:33.333% 33.333%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Raffaello" alt="Raffaello" class="product-image">
     <div class="product-info">
       <h3>Raffaello</h3>
       <div class="price">900 ֏</div>
@@ -221,7 +230,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:66.667% 33.333%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Cherry" alt="Cherry" class="product-image">
     <div class="product-info">
       <h3>Cherry</h3>
       <div class="price">700 ֏</div>
@@ -229,7 +238,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:100% 33.333%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Vanil" alt="Vanil" class="product-image">
     <div class="product-info">
       <h3>Vanil</h3>
       <div class="price">700 ֏</div>
@@ -237,7 +246,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:0% 66.667%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Lemon" alt="Lemon" class="product-image">
     <div class="product-info">
       <h3>Lemon</h3>
       <div class="price">700 ֏</div>
@@ -245,7 +254,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:33.333% 66.667%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Pineapple" alt="Pineapple" class="product-image">
     <div class="product-info">
       <h3>Pineapple</h3>
       <div class="price">700 ֏</div>
@@ -253,7 +262,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:66.667% 66.667%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Oreo" alt="Oreo" class="product-image">
     <div class="product-info">
       <h3>Oreo</h3>
       <div class="price">700 ֏</div>
@@ -261,7 +270,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:100% 66.667%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Berry+Mix" alt="Berry Mix" class="product-image">
     <div class="product-info">
       <h3>Berry Mix</h3>
       <div class="price">700 ֏</div>
@@ -269,7 +278,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:0% 100%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Bubble+Gum" alt="Bubble Gum" class="product-image">
     <div class="product-info">
       <h3>Bubble Gum</h3>
       <div class="price">700 ֏</div>
@@ -277,7 +286,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:33.333% 100%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Strawberry+Cheesecake" alt="Strawberry Cheesecake" class="product-image">
     <div class="product-info">
       <h3>Strawberry Cheesecake</h3>
       <div class="price">700 ֏</div>
@@ -285,7 +294,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:66.667% 100%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Mango+Passionfruit" alt="Mango Passionfruit" class="product-image">
     <div class="product-info">
       <h3>Mango Passionfruit</h3>
       <div class="price">700 ֏</div>
@@ -293,7 +302,7 @@ footer {
   </div>
 
   <div class="product">
-    <div class="product-image" style="background-position:100% 100%"></div>
+    <img src="https://placehold.co/600x600/fceaf0/805867?text=Raspberry+Coconut" alt="Raspberry Coconut" class="product-image">
     <div class="product-info">
       <h3>Raspberry Coconut</h3>
       <div class="price">700 ֏</div>
