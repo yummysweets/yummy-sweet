@@ -156,11 +156,10 @@ header p {
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
-  transition: transform .35s ease, box-shadow .35s ease;
+  transition: box-shadow .35s ease;
 }
 
 .product:hover {
-  transform: translateY(-6px);
   box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
 }
 
@@ -179,42 +178,14 @@ header p {
   object-fit: cover;
   object-position: center;
   cursor: zoom-in;
-  transition: transform .5s ease, filter .3s ease;
+  transition: transform .65s cubic-bezier(.2,.7,.3,1),
+              filter .5s ease;
 }
 
+/* ONLY THE IMAGE MOVES */
 .product:hover .product-image {
-  transform: scale(1.05);
-  filter: saturate(1.08);
-}
-
-/* PRODUCT HOVER SPARKLES */
-.product-sparkle {
-  position: absolute;
-  z-index: 5;
-  pointer-events: none;
-  color: #e9a9c0;
-  font-size: 17px;
-  line-height: 1;
-  text-shadow:
-    0 0 8px rgba(255,255,255,.95),
-    0 0 14px rgba(225,150,180,.8),
-    0 0 22px rgba(225,150,180,.45);
-  animation: productSparkleMove 1.2s ease-out forwards;
-}
-
-@keyframes productSparkleMove {
-  0% {
-    opacity: 0;
-    transform: translateY(12px) scale(.3) rotate(0deg);
-  }
-  30% {
-    opacity: 1;
-    transform: translateY(0) scale(1.2) rotate(45deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-38px) scale(.4) rotate(110deg);
-  }
+  transform: scale(1.035) translateY(-3px);
+  filter: saturate(1.06);
 }
 
 /* PRODUCT TEXT */
@@ -693,35 +664,6 @@ footer {
   setTimeout(function() {
     welcomeScreen.classList.add('hide');
   }, 2000);
-
-
-  /* SPARKLES WHEN HOVERING OVER EACH PRODUCT */
-  const products = document.querySelectorAll('.product');
-
-  products.forEach(function(product) {
-
-    product.addEventListener('mouseenter', function() {
-
-      for (let i = 0; i < 7; i++) {
-        const sparkle = document.createElement('span');
-
-        sparkle.className = 'product-sparkle';
-        sparkle.textContent = i % 2 === 0 ? '✧' : '✦';
-
-        sparkle.style.left = (8 + Math.random() * 84) + '%';
-        sparkle.style.top = (35 + Math.random() * 55) + '%';
-        sparkle.style.animationDelay = (Math.random() * 0.35) + 's';
-
-        product.appendChild(sparkle);
-
-        sparkle.addEventListener('animationend', function() {
-          sparkle.remove();
-        });
-      }
-
-    });
-
-  });
 
 
   /* IMAGE ZOOM */
