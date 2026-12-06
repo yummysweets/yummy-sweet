@@ -88,72 +88,6 @@ body {
   }
 }
 
-/* SOFT FLOATING SPARKLES */
-.sparkle-layer {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.sparkle {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0;
-  box-shadow:
-    0 0 5px rgba(255,255,255,.95),
-    0 0 12px rgba(235,170,195,.8),
-    0 0 20px rgba(235,170,195,.35);
-  animation: sparkleFloat linear infinite;
-}
-
-.sparkle::before,
-.sparkle::after {
-  content: "";
-  position: absolute;
-  background: rgba(255,255,255,.9);
-  border-radius: 5px;
-}
-
-.sparkle::before {
-  width: 1px;
-  height: 13px;
-  left: 2px;
-  top: -4px;
-}
-
-.sparkle::after {
-  width: 13px;
-  height: 1px;
-  left: -4px;
-  top: 2px;
-}
-
-@keyframes sparkleFloat {
-  0% {
-    transform: translateY(35px) scale(.35) rotate(0deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: .65;
-  }
-  50% {
-    transform: translateY(-35px) scale(1) rotate(45deg);
-    opacity: .8;
-  }
-  80% {
-    opacity: .5;
-  }
-  100% {
-    transform: translateY(-100px) scale(.3) rotate(90deg);
-    opacity: 0;
-  }
-}
-
 /* HEADER */
 header {
   text-align: center;
@@ -217,15 +151,17 @@ header p {
 /* PRODUCT CARD */
 .product {
   min-width: 0;
+  position: relative;
   background: #ffffff;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
-  transition: box-shadow .35s ease;
+  transition: transform .35s ease, box-shadow .35s ease;
 }
 
 .product:hover {
-  box-shadow: 0 12px 28px rgba(170, 115, 135, .14);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
 }
 
 /* ALL PRODUCT IMAGES SAME SQUARE SIZE */
@@ -242,7 +178,43 @@ header p {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  cursor: default;
+  cursor: zoom-in;
+  transition: transform .5s ease, filter .3s ease;
+}
+
+.product:hover .product-image {
+  transform: scale(1.05);
+  filter: saturate(1.08);
+}
+
+/* PRODUCT HOVER SPARKLES */
+.product-sparkle {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  color: #e9a9c0;
+  font-size: 17px;
+  line-height: 1;
+  text-shadow:
+    0 0 8px rgba(255,255,255,.95),
+    0 0 14px rgba(225,150,180,.8),
+    0 0 22px rgba(225,150,180,.45);
+  animation: productSparkleMove 1.2s ease-out forwards;
+}
+
+@keyframes productSparkleMove {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(.3) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) scale(1.2) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(.4) rotate(110deg);
+  }
 }
 
 /* PRODUCT TEXT */
@@ -305,6 +277,57 @@ footer {
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
   letter-spacing: 1px;
+}
+
+/* IMAGE ZOOM */
+.mochi-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(35, 20, 28, .92);
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.mochi-lightbox.active {
+  display: flex;
+}
+
+.mochi-lightbox img {
+  max-width: 90%;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.3);
+  animation: mochiZoom .3s ease;
+}
+
+.mochi-lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  line-height: 1;
+  padding: 5px 10px;
+}
+
+@keyframes mochiZoom {
+  from {
+    transform: scale(.75);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 /* TABLET */
@@ -383,6 +406,15 @@ footer {
     letter-spacing: 1px;
   }
 
+  .mochi-lightbox {
+    padding: 15px;
+  }
+
+  .mochi-lightbox img {
+    max-width: 95%;
+    max-height: 82vh;
+  }
+
   .welcome-small {
     font-size: 9px;
     letter-spacing: 4px;
@@ -398,15 +430,12 @@ footer {
 
 <body>
 
-<!-- FLOATING SPARKLES -->
-<div class="sparkle-layer" id="sparkleLayer"></div>
-
 <!-- WELCOME SCREEN -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-content">
     <div class="welcome-small">A LITTLE MOMENT OF SWEETNESS</div>
     <div class="welcome-title">
-      Welcome to<br>Our Story
+      Welcome to<br> Our Yummy Sweet
     </div>
     <div class="welcome-line"></div>
     <div class="welcome-bottom">MADE WITH LOVE ♡</div>
@@ -640,6 +669,21 @@ footer {
   Yummy Sweet — Made with Love ♡
 </footer>
 
+<!-- IMAGE LIGHTBOX -->
+<div class="mochi-lightbox" id="mochiLightbox"
+     role="dialog" aria-modal="true"
+     aria-label="Enlarged Mochi image">
+
+  <button class="mochi-lightbox-close"
+          id="mochiClose"
+          aria-label="Close image"
+          type="button">
+    &times;
+  </button>
+
+  <img id="mochiLargeImage" src="" alt="Mochi enlarged">
+</div>
+
 <script>
 (function() {
 
@@ -650,20 +694,77 @@ footer {
     welcomeScreen.classList.add('hide');
   }, 2000);
 
-  /* CREATE SOFT FLOATING SPARKLES */
-  const sparkleLayer = document.getElementById('sparkleLayer');
 
-  for (let i = 0; i < 24; i++) {
-    const sparkle = document.createElement('span');
+  /* SPARKLES WHEN HOVERING OVER EACH PRODUCT */
+  const products = document.querySelectorAll('.product');
 
-    sparkle.className = 'sparkle';
-    sparkle.style.left = Math.random() * 100 + '%';
-    sparkle.style.top = Math.random() * 100 + '%';
-    sparkle.style.animationDuration = (6 + Math.random() * 8) + 's';
-    sparkle.style.animationDelay = (Math.random() * 8) + 's';
+  products.forEach(function(product) {
 
-    sparkleLayer.appendChild(sparkle);
+    product.addEventListener('mouseenter', function() {
+
+      for (let i = 0; i < 7; i++) {
+        const sparkle = document.createElement('span');
+
+        sparkle.className = 'product-sparkle';
+        sparkle.textContent = i % 2 === 0 ? '✧' : '✦';
+
+        sparkle.style.left = (8 + Math.random() * 84) + '%';
+        sparkle.style.top = (35 + Math.random() * 55) + '%';
+        sparkle.style.animationDelay = (Math.random() * 0.35) + 's';
+
+        product.appendChild(sparkle);
+
+        sparkle.addEventListener('animationend', function() {
+          sparkle.remove();
+        });
+      }
+
+    });
+
+  });
+
+
+  /* IMAGE ZOOM */
+  const lightbox = document.getElementById('mochiLightbox');
+  const largeImage = document.getElementById('mochiLargeImage');
+  const closeButton = document.getElementById('mochiClose');
+
+  const productImages = document.querySelectorAll('.product-image');
+
+  productImages.forEach(function(image) {
+    image.addEventListener('click', function() {
+
+      if (!image.complete || image.naturalWidth === 0) {
+        return;
+      }
+
+      largeImage.src = image.src;
+      largeImage.alt = image.alt;
+
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    largeImage.src = '';
+    document.body.style.overflow = '';
   }
+
+  closeButton.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', function(event) {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeLightbox();
+    }
+  });
 
 })();
 </script>
