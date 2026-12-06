@@ -1,323 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sweet Yummy Menu</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<div class="contact-info">
+  <a href="tel:+37499333489">
+    CALL: +374 99 333489
+  </a>
+
+  <a href="https://www.instagram.com/__yummy_sweet__/" target="_blank" rel="noopener">
+    INSTAGRAM: @__yummy_sweet__
+  </a>
+</div>
 
 <style>
-* { 
-  margin: 0; 
-  padding: 0; 
-  box-sizing: border-box; 
-}
-
-body {
+.contact-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 35px;
+  padding: 25px 15px;
   background: #fff7fa;
-  color: #76515d;
+  border-top: 1px solid #f1dce4;
+}
+
+.contact-info a {
+  color: #805867;
+  text-decoration: none;
   font-family: 'Poppins', sans-serif;
-}
-
-header {
-  text-align: center;
-  padding: 65px 20px 45px;
-  background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
-}
-
-.logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  letter-spacing: 7px;
-  color: #b77f91;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-header h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 8vw, 76px);
-  font-weight: 400;
-  color: #805867;
-}
-
-header p {
-  margin-top: 12px;
   font-size: 13px;
-  letter-spacing: 3px;
-  color: #b58b99;
+  letter-spacing: 1.5px;
+  transition: color .3s ease;
 }
 
-.menu-title {
-  text-align: center;
-  padding: 45px 15px 25px;
-}
-
-.menu-title h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 38px;
-  font-weight: 400;
-  color: #805867;
-}
-
-.menu-title p {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #b58b99;
-  margin-top: 8px;
-}
-
-.menu {
-  max-width: 1150px;
-  margin: auto;
-  padding: 20px 25px 70px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-}
-
-.product {
-  background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
-  transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.product:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
-}
-
-/* ՆԿԱՐՆԵՐԻ ԻԴԵԱԼԱԿԱՆ ՈՃԸ */
-.product-image {
-  width: 100%;
-  aspect-ratio: 1 / 1; /* Քառակուսի ձևաչափ (շատ գեղեցիկ է մենյուի համար) */
-  object-fit: cover; /* Նկարը լցնում է շրջանակը՝ առանց ձգվելու */
-  display: block;
-  transition: transform .5s ease, filter .3s ease;
-}
-
-.product:hover .product-image {
-  transform: scale(1.06); /* Մկնիկը պահելիս նկարը գեղեցիկ մեծանում է */
-  filter: saturate(1.1);
-}
-
-.product-info {
-  text-align: center;
-  padding: 20px 15px 25px;
-}
-
-.product h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  font-weight: 600;
-  color: #805867;
-  margin-bottom: 8px;
-}
-
-.price {
+.contact-info a:hover {
   color: #b77f91;
-  font-size: 16px;
-  letter-spacing: 1px;
-  font-weight: 500;
 }
 
-footer {
-  background: #f9e8ee;
-  text-align: center;
-  padding: 30px 15px;
-  color: #a77d8b;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  letter-spacing: 1px;
-}
-
-/* Ադապտիվ դիզայն (Հեռախոսների և պլանշետների համար) */
-@media(max-width:1024px) {
-  .menu { grid-template-columns: repeat(3, 1fr); }
-}
-@media(max-width:850px) {
-  .menu { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 15px; }
-}
-@media(max-width:420px) {
-  .menu { gap: 12px; padding: 12px; }
-  .product h3 { font-size: 20px; }
-  .product-info { padding: 13px 8px 16px; }
+@media(max-width:480px) {
+  .contact-info {
+    flex-direction: column;
+    gap: 13px;
+  }
 }
 </style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">Sweet Yummy</div>
-  <h1>Our Sweet Menu</h1>
-  <p>MADE WITH LOVE</p>
-</header>
-
-<section class="menu-title">
-  <h2>Discover Our Treats</h2>
-  <p>A LITTLE SWEETNESS FOR EVERY MOMENT</p>
-</section>
-
-<main class="menu" id="menu">
-
-  <div class="product">
-   <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Caramel</h3>
-       <div class="price">900 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img src="images/blueberry.jpg" alt="Blueberry" class="product-image">
-    <div class="product-info">
-      <h3>Blueberry</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Tiramisu</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
- <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Pistachio</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Nutella</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img src="images/raffaello.jpg" alt="Raffaello" class="product-image">
-    <div class="product-info">
-      <h3>Raffaello</h3>
-      <div class="price">900 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684766_1505498428153942_2361448040141123376_n.jpg?v=1796497475"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Cherry</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-   <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-7.jpg?v=1796494238"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Vanil</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img src="images/lemon.jpg" alt="Lemon" class="product-image">
-    <div class="product-info">
-      <h3>Lemon</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img src="images/pineapple.jpg" alt="Pineapple" class="product-image">
-    <div class="product-info">
-      <h3>Pineapple</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-4.jpg?v=1796494239"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Oreo</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1_1e2898ff-466a-4299-8dad-457bd912972b.jpg?v=1796494239"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Berry Mix</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-3.jpg?v=1796494239"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Bubble Gum</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown.jpg?v=1796494239"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Strawberry Cheesecake</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-   <img
-  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-2.jpg?v=1796494239"
-  alt="Sweet Yummy Mochi"
-  class="product-image"
->      <h3>Mango Passionfruit</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-  <div class="product">
-    <img src="images/raspberry-coconut.jpg" alt="Raspberry Coconut" class="product-image">
-    <div class="product-info">
-      <h3>Raspberry Coconut</h3>
-      <div class="price">700 ֏</div>
-    </div>
-  </div>
-
-</main>
-
-<footer>
-  Sweet Yummy — Made with Love ♡
-</footer>
-
-</body>
-</html>
