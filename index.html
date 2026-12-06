@@ -106,6 +106,7 @@ footer {
 #welcome-screen.hide {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .welcome-content {
@@ -157,6 +158,7 @@ footer {
 header {
   text-align: center;
   padding: 48px 20px 25px;
+  background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
 }
 
 .logo {
@@ -177,7 +179,7 @@ header {
 /* MENU TITLE */
 .menu-title {
   text-align: center;
-  padding: 25px 15px 35px;
+  padding: 35px 15px 35px;
 }
 
 .menu-title h2 {
@@ -203,29 +205,29 @@ header {
   gap: 28px 23px;
 }
 
+/* PRODUCT CARD */
 .product {
   min-width: 0;
   text-align: center;
-
-  background: rgba(255,255,255,.92);
-  border: 1px solid rgba(224,190,201,.48);
-  border-radius: 8px;
-
+  background: #ffffff;
+  border: 1px solid rgba(224,190,201,.55);
+  border-radius: 10px;
   padding: 12px 12px 18px;
-
   box-shadow: 0 5px 22px rgba(170,115,135,.08);
 
   transition:
-    box-shadow .3s ease,
-    border-color .3s ease;
+    box-shadow .35s ease,
+    border-color .35s ease,
+    transform .35s ease;
 }
 
 .product:hover {
-  box-shadow: 0 10px 28px rgba(170,115,135,.14);
-  border-color: rgba(210,165,182,.7);
+  box-shadow: 0 10px 28px rgba(170,115,135,.15);
+  border-color: rgba(210,165,182,.8);
+  transform: translateY(-3px);
 }
 
-/* SAME IMAGE SIZE */
+/* IMAGE WRAPPER */
 .product-image-wrap {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -233,8 +235,10 @@ header {
   background: #fff7fa;
   border-radius: 5px;
   position: relative;
+  cursor: pointer;
 }
 
+/* IMAGE: VERY SMALL MOVEMENT */
 .product-image {
   display: block;
   width: 100%;
@@ -246,9 +250,10 @@ header {
   animation: tinyImageMove 7s ease-in-out infinite;
   transform: translateY(0);
   will-change: transform;
+  transition: filter .4s ease;
 }
 
-/* VERY GENTLE 2PX MOVEMENT */
+/* ONLY 2PX MOVEMENT */
 @keyframes tinyImageMove {
   0%, 100% {
     transform: translateY(0);
@@ -268,9 +273,9 @@ header {
   animation-delay: 3s;
 }
 
-/* NO ZOOM */
+/* NO IMAGE ZOOM ON HOVER */
 .product:hover .product-image {
-  transform: translateY(-2px);
+  filter: saturate(1.05);
 }
 
 /* PRODUCT TEXT */
@@ -297,7 +302,7 @@ header {
   margin: 65px auto 45px;
   padding: 30px 20px;
   text-align: center;
-
+  background: #fff7fa;
   border-top: 1px solid #f1dce4;
   border-bottom: 1px solid #f1dce4;
 }
@@ -326,10 +331,12 @@ header {
 /* FOOTER */
 footer {
   text-align: center;
-  padding: 10px 15px 35px;
+  padding: 25px 15px 35px;
+  background: #f9e8ee;
   color: #a77d8b;
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  letter-spacing: 1px;
 }
 
 /* TABLET */
@@ -360,7 +367,7 @@ footer {
 /* MOBILE */
 @media (max-width: 480px) {
   header {
-    padding-top: 35px;
+    padding: 35px 15px 25px;
   }
 
   .menu {
@@ -382,19 +389,24 @@ footer {
   }
 
   .menu-title {
-    padding-bottom: 25px;
+    padding: 30px 12px 25px;
   }
 
   .menu-title p {
     font-size: 8px;
     letter-spacing: 2px;
   }
+
+  .contact-info {
+    margin-top: 45px;
+  }
 }
 
 /* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
   body::before,
-  .product-image {
+  .product-image,
+  .welcome-content {
     animation: none !important;
   }
 
@@ -442,7 +454,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081" alt="Caramel Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081" alt="Caramel Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Caramel</h3>
     <p class="product-price">900 ֏</p>
@@ -450,7 +462,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684770_1171935642232832_5918753170536300726_n.jpg?v=1796588618" alt="Blueberry Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684770_1171935642232832_5918753170536300726_n.jpg?v=1796588618" alt="Blueberry Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Blueberry</h3>
     <p class="product-price">900 ֏</p>
@@ -458,7 +470,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239" alt="Tiramisu Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239" alt="Tiramisu Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Tiramisu</h3>
     <p class="product-price">900 ֏</p>
@@ -466,7 +478,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424" alt="Pistachio Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424" alt="Pistachio Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Pistachio</h3>
     <p class="product-price">900 ֏</p>
@@ -474,7 +486,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239" alt="Nutella Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239" alt="Nutella Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Nutella</h3>
     <p class="product-price">900 ֏</p>
@@ -482,7 +494,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/940429031_2386532798845090_4566027322226595279_n.jpg?v=1796589265" alt="Raffaello Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/940429031_2386532798845090_4566027322226595279_n.jpg?v=1796589265" alt="Raffaello Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Raffaello</h3>
     <p class="product-price">900 ֏</p>
@@ -490,7 +502,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684766_1505498428153942_2361448040141123376_n.jpg?v=1796497475" alt="Cherry Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684766_1505498428153942_2361448040141123376_n.jpg?v=1796497475" alt="Cherry Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Cherry</h3>
     <p class="product-price">700 ֏</p>
@@ -498,7 +510,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946718781_1853537962461538_5720082478865670289_n.jpg?v=1796589265" alt="Vanil Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946718781_1853537962461538_5720082478865670289_n.jpg?v=1796589265" alt="Vanil Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Vanil</h3>
     <p class="product-price">700 ֏</p>
@@ -506,7 +518,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946658128_28977965305239899_5146225521365879760_n.jpg?v=1796588618" alt="Lemon Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946658128_28977965305239899_5146225521365879760_n.jpg?v=1796588618" alt="Lemon Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Lemon</h3>
     <p class="product-price">700 ֏</p>
@@ -514,7 +526,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/939809623_1472183034391616_3836744408398609627_n.jpg?v=1796589265" alt="Cookie Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/939809623_1472183034391616_3836744408398609627_n.jpg?v=1796589265" alt="Cookie Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Cookie</h3>
     <p class="product-price">700 ֏</p>
@@ -522,7 +534,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-4.jpg?v=1796494239" alt="Oreo Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-4.jpg?v=1796494239" alt="Oreo Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Oreo</h3>
     <p class="product-price">700 ֏</p>
@@ -530,7 +542,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1_1e2898ff-466a-4299-8dad-457bd912972b.jpg?v=1796494239" alt="Berry Mix Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1_1e2898ff-466a-4299-8dad-457bd912972b.jpg?v=1796494239" alt="Berry Mix Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Berry Mix</h3>
     <p class="product-price">700 ֏</p>
@@ -538,7 +550,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-3.jpg?v=1796494239" alt="Bubble Gum Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-3.jpg?v=1796494239" alt="Bubble Gum Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Bubble Gum</h3>
     <p class="product-price">700 ֏</p>
@@ -546,7 +558,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown.jpg?v=1796494239" alt="Strawberry Cheesecake Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown.jpg?v=1796494239" alt="Strawberry Cheesecake Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Strawberry Cheesecake</h3>
     <p class="product-price">700 ֏</p>
@@ -554,7 +566,7 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-2.jpg?v=1796494239" alt="Mango Passionfruit Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-2.jpg?v=1796494239" alt="Mango Passionfruit Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Mango Passionfruit</h3>
     <p class="product-price">700 ֏</p>
@@ -562,13 +574,14 @@ footer {
 
   <article class="product">
     <div class="product-image-wrap">
-      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/940429030_1483983200493655_5030894371062041274_n.jpg?v=1796588618" alt="Raspberry Mochi">
+      <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/940429030_1483983200493655_5030894371062041274_n.jpg?v=1796588618" alt="Raspberry Mochi" loading="lazy">
     </div>
     <h3 class="product-name">Raspberry</h3>
     <p class="product-price">700 ֏</p>
   </article>
 
 </main>
+
 
   <a href="tel:+37499333489">
     CALL: +374 99 333489
