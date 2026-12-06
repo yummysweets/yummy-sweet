@@ -155,12 +155,11 @@ header p {
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
-  transition: transform .35s ease, box-shadow .35s ease;
+  transition: box-shadow .35s ease;
 }
 
 .product:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
+  box-shadow: 0 12px 28px rgba(170, 115, 135, .14);
 }
 
 /* ALL PRODUCT IMAGES SAME SQUARE SIZE */
@@ -177,13 +176,7 @@ header p {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  cursor: zoom-in;
-  transition: transform .5s ease, filter .3s ease;
-}
-
-.product:hover .product-image {
-  transform: scale(1.05);
-  filter: saturate(1.08);
+  cursor: default;
 }
 
 /* PRODUCT TEXT */
@@ -246,57 +239,6 @@ footer {
   font-family: 'Cormorant Garamond', serif;
   font-size: 18px;
   letter-spacing: 1px;
-}
-
-/* IMAGE ZOOM */
-.mochi-lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  background: rgba(35, 20, 28, .92);
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-}
-
-.mochi-lightbox.active {
-  display: flex;
-}
-
-.mochi-lightbox img {
-  max-width: 90%;
-  max-height: 88vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 15px 50px rgba(0,0,0,.3);
-  animation: mochiZoom .3s ease;
-}
-
-.mochi-lightbox-close {
-  position: absolute;
-  top: 18px;
-  right: 25px;
-  color: white;
-  font-size: 40px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  line-height: 1;
-  padding: 5px 10px;
-}
-
-@keyframes mochiZoom {
-  from {
-    transform: scale(.75);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
 }
 
 /* TABLET */
@@ -375,15 +317,6 @@ footer {
     letter-spacing: 1px;
   }
 
-  .mochi-lightbox {
-    padding: 15px;
-  }
-
-  .mochi-lightbox img {
-    max-width: 95%;
-    max-height: 82vh;
-  }
-
   .welcome-small {
     font-size: 9px;
     letter-spacing: 4px;
@@ -404,7 +337,7 @@ footer {
   <div class="welcome-content">
     <div class="welcome-small">A LITTLE MOMENT OF SWEETNESS</div>
     <div class="welcome-title">
-      Welcome to<br> Our Yummy Sweet
+      Welcome to<br>Our Story
     </div>
     <div class="welcome-line"></div>
     <div class="welcome-bottom">MADE WITH LOVE ♡</div>
@@ -455,7 +388,7 @@ footer {
   <div class="product">
     <div class="product-image-wrap">
       <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239"
-           alt="Tiramisu Mochi" class="product-image" loading="lazy">
+         alt="Tiramisu Mochi" class="product-image" loading="lazy">
     </div>
     <div class="product-info">
       <h3>Tiramisu</h3>
@@ -467,7 +400,7 @@ footer {
   <div class="product">
     <div class="product-image-wrap">
       <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424"
-           alt="Pistachio Mochi" class="product-image" loading="lazy">
+         alt="Pistachio Mochi" class="product-image" loading="lazy">
     </div>
     <div class="product-info">
       <h3>Pistachio</h3>
@@ -479,7 +412,7 @@ footer {
   <div class="product">
     <div class="product-image-wrap">
       <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239"
-           alt="Nutella Mochi" class="product-image" loading="lazy">
+         alt="Nutella Mochi" class="product-image" loading="lazy">
     </div>
     <div class="product-info">
       <h3>Nutella</h3>
@@ -638,21 +571,6 @@ footer {
   Yummy Sweet — Made with Love ♡
 </footer>
 
-<!-- IMAGE LIGHTBOX -->
-<div class="mochi-lightbox" id="mochiLightbox"
-     role="dialog" aria-modal="true"
-     aria-label="Enlarged Mochi image">
-
-  <button class="mochi-lightbox-close"
-          id="mochiClose"
-          aria-label="Close image"
-          type="button">
-    &times;
-  </button>
-
-  <img id="mochiLargeImage" src="" alt="Mochi enlarged">
-</div>
-
 <script>
 (function() {
 
@@ -662,48 +580,6 @@ footer {
   setTimeout(function() {
     welcomeScreen.classList.add('hide');
   }, 2000);
-
-  /* IMAGE ZOOM */
-  const lightbox = document.getElementById('mochiLightbox');
-  const largeImage = document.getElementById('mochiLargeImage');
-  const closeButton = document.getElementById('mochiClose');
-
-  const productImages = document.querySelectorAll('.product-image');
-
-  productImages.forEach(function(image) {
-    image.addEventListener('click', function() {
-
-      if (!image.complete || image.naturalWidth === 0) {
-        return;
-      }
-
-      largeImage.src = image.src;
-      largeImage.alt = image.alt;
-
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    largeImage.src = '';
-    document.body.style.overflow = '';
-  }
-
-  closeButton.addEventListener('click', closeLightbox);
-
-  lightbox.addEventListener('click', function(event) {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-  });
-
-  document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-      closeLightbox();
-    }
-  });
 
 })();
 </script>
