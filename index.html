@@ -8,7 +8,6 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
-
 <style>
 * {
   margin: 0;
@@ -20,6 +19,73 @@ body {
   background: #fff7fa;
   color: #76515d;
   font-family: 'Poppins', sans-serif;
+}
+
+/* WELCOME INTRO */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  padding: 20px;
+  animation: welcomeAppear 1.2s ease both;
+}
+
+.welcome-small {
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: #b77f91;
+  margin-bottom: 20px;
+}
+
+.welcome-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 8vw, 72px);
+  line-height: 1.05;
+  font-weight: 400;
+  color: #805867;
+  letter-spacing: 2px;
+}
+
+.welcome-line {
+  width: 65px;
+  height: 1px;
+  background: #b77f91;
+  margin: 25px auto;
+}
+
+.welcome-bottom {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #b58b99;
+}
+
+@keyframes welcomeAppear {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* HEADER */
@@ -84,6 +150,7 @@ header p {
 
 /* PRODUCT CARD */
 .product {
+  min-width: 0;
   background: #ffffff;
   border-radius: 12px;
   overflow: hidden;
@@ -96,14 +163,20 @@ header p {
   box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
 }
 
-/* ALL IMAGES SAME SIZE */
-.product-image {
+/* ALL PRODUCT IMAGES SAME SQUARE SIZE */
+.product-image-wrap {
   width: 100%;
   aspect-ratio: 1 / 1;
-  height: auto;
+  overflow: hidden;
+  background: #fff1f5;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
-  display: block;
   cursor: zoom-in;
   transition: transform .5s ease, filter .3s ease;
 }
@@ -117,11 +190,16 @@ header p {
 .product-info {
   text-align: center;
   padding: 20px 15px 25px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .product h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
+  line-height: 1.2;
   font-weight: 600;
   color: #805867;
   margin-bottom: 8px;
@@ -176,7 +254,7 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 999999;
-  background: rgba(35, 20, 28, .90);
+  background: rgba(35, 20, 28, .92);
   justify-content: center;
   align-items: center;
   padding: 25px;
@@ -280,6 +358,7 @@ footer {
 
   .product-info {
     padding: 13px 8px 16px;
+    min-height: 82px;
   }
 
   .price {
@@ -304,33 +383,56 @@ footer {
     max-width: 95%;
     max-height: 82vh;
   }
+
+  .welcome-small {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+
+  .welcome-bottom {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- WELCOME SCREEN -->
+<div class="welcome-screen" id="welcomeScreen">
+  <div class="welcome-content">
+    <div class="welcome-small">A LITTLE MOMENT OF SWEETNESS</div>
+    <div class="welcome-title">
+      Welcome to<br>Yummy Sweet
+    </div>
+    <div class="welcome-line"></div>
+    <div class="welcome-bottom">MADE WITH LOVE ♡</div>
+  </div>
+</div>
+
+<!-- HEADER -->
 <header>
   <div class="logo">Yummy Sweet</div>
   <h1>Our Sweet Menu</h1>
   <p>MADE WITH LOVE</p>
 </header>
 
+<!-- MENU TITLE -->
 <section class="menu-title">
   <h2>Discover Our Treats</h2>
   <p>A LITTLE SWEETNESS FOR EVERY MOMENT</p>
 </section>
 
+<!-- MENU PRODUCTS -->
 <main class="menu" id="menu">
 
   <!-- 1. CARAMEL -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081"
-      alt="Caramel Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081"
+           alt="Caramel Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Caramel</h3>
       <div class="price">900 ֏</div>
@@ -339,12 +441,10 @@ footer {
 
   <!-- 2. BLUEBERRY -->
   <div class="product">
-    <img
-      src="images/blueberry.jpg"
-      alt="Blueberry Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="images/blueberry.jpg"
+           alt="Blueberry Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Blueberry</h3>
       <div class="price">900 ֏</div>
@@ -353,12 +453,10 @@ footer {
 
   <!-- 3. TIRAMISU -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239"
-      alt="Tiramisu Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239"
+           alt="Tiramisu Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Tiramisu</h3>
       <div class="price">900 ֏</div>
@@ -367,12 +465,10 @@ footer {
 
   <!-- 4. PISTACHIO -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424"
-      alt="Pistachio Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424"
+           alt="Pistachio Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Pistachio</h3>
       <div class="price">900 ֏</div>
@@ -381,12 +477,10 @@ footer {
 
   <!-- 5. NUTELLA -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239"
-      alt="Nutella Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239"
+           alt="Nutella Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Nutella</h3>
       <div class="price">900 ֏</div>
@@ -395,12 +489,10 @@ footer {
 
   <!-- 6. RAFFAELLO -->
   <div class="product">
-    <img
-      src="images/raffaello.jpg"
-      alt="Raffaello Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="images/raffaello.jpg"
+           alt="Raffaello Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Raffaello</h3>
       <div class="price">900 ֏</div>
@@ -409,12 +501,10 @@ footer {
 
   <!-- 7. CHERRY -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684766_1505498428153942_2361448040141123376_n.jpg?v=1796497475"
-      alt="Cherry Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684766_1505498428153942_2361448040141123376_n.jpg?v=1796497475"
+           alt="Cherry Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Cherry</h3>
       <div class="price">700 ֏</div>
@@ -423,12 +513,10 @@ footer {
 
   <!-- 8. VANIL -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-7.jpg?v=1796494238"
-      alt="Vanil Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-7.jpg?v=1796494238"
+           alt="Vanil Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Vanil</h3>
       <div class="price">700 ֏</div>
@@ -437,12 +525,10 @@ footer {
 
   <!-- 9. LEMON -->
   <div class="product">
-    <img
-      src="images/lemon.jpg"
-      alt="Lemon Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="images/lemon.jpg"
+           alt="Lemon Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Lemon</h3>
       <div class="price">700 ֏</div>
@@ -451,12 +537,10 @@ footer {
 
   <!-- 10. PINEAPPLE -->
   <div class="product">
-    <img
-      src="images/pineapple.jpg"
-      alt="Pineapple Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="images/pineapple.jpg"
+           alt="Pineapple Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Pineapple</h3>
       <div class="price">700 ֏</div>
@@ -465,12 +549,10 @@ footer {
 
   <!-- 11. OREO -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-4.jpg?v=1796494239"
-      alt="Oreo Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-4.jpg?v=1796494239"
+           alt="Oreo Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Oreo</h3>
       <div class="price">700 ֏</div>
@@ -479,12 +561,10 @@ footer {
 
   <!-- 12. BERRY MIX -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1_1e2898ff-466a-4299-8dad-457bd912972b.jpg?v=1796494239"
-      alt="Berry Mix Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1_1e2898ff-466a-4299-8dad-457bd912972b.jpg?v=1796494239"
+           alt="Berry Mix Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Berry Mix</h3>
       <div class="price">700 ֏</div>
@@ -493,12 +573,10 @@ footer {
 
   <!-- 13. BUBBLE GUM -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-3.jpg?v=1796494239"
-      alt="Bubble Gum Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-3.jpg?v=1796494239"
+           alt="Bubble Gum Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Bubble Gum</h3>
       <div class="price">700 ֏</div>
@@ -507,12 +585,10 @@ footer {
 
   <!-- 14. STRAWBERRY CHEESECAKE -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown.jpg?v=1796494239"
-      alt="Strawberry Cheesecake Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown.jpg?v=1796494239"
+           alt="Strawberry Cheesecake Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Strawberry Cheesecake</h3>
       <div class="price">700 ֏</div>
@@ -521,12 +597,10 @@ footer {
 
   <!-- 15. MANGO PASSIONFRUIT -->
   <div class="product">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-2.jpg?v=1796494239"
-      alt="Mango Passionfruit Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-2.jpg?v=1796494239"
+           alt="Mango Passionfruit Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Mango Passionfruit</h3>
       <div class="price">700 ֏</div>
@@ -535,12 +609,10 @@ footer {
 
   <!-- 16. RASPBERRY COCONUT -->
   <div class="product">
-    <img
-      src="images/raspberry-coconut.jpg"
-      alt="Raspberry Coconut Mochi"
-      class="product-image"
-      loading="lazy"
-    >
+    <div class="product-image-wrap">
+      <img src="images/raspberry-coconut.jpg"
+           alt="Raspberry Coconut Mochi" class="product-image" loading="lazy">
+    </div>
     <div class="product-info">
       <h3>Raspberry Coconut</h3>
       <div class="price">700 ֏</div>
@@ -555,11 +627,8 @@ footer {
     CALL: +374 99 333489
   </a>
 
-  <a
-    href="https://www.instagram.com/__yummy_sweet__/"
-    target="_blank"
-    rel="noopener"
-  >
+  <a href="https://www.instagram.com/__yummy_sweet__/"
+     target="_blank" rel="noopener">
     INSTAGRAM: @__yummy_sweet__
   </a>
 </div>
@@ -570,19 +639,14 @@ footer {
 </footer>
 
 <!-- IMAGE LIGHTBOX -->
-<div
-  class="mochi-lightbox"
-  id="mochiLightbox"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Enlarged Mochi image"
->
-  <button
-    class="mochi-lightbox-close"
-    id="mochiClose"
-    aria-label="Close image"
-    type="button"
-  >
+<div class="mochi-lightbox" id="mochiLightbox"
+     role="dialog" aria-modal="true"
+     aria-label="Enlarged Mochi image">
+
+  <button class="mochi-lightbox-close"
+          id="mochiClose"
+          aria-label="Close image"
+          type="button">
     &times;
   </button>
 
@@ -590,14 +654,29 @@ footer {
 </div>
 
 <script>
-(function () {
+(function() {
+
+  /* WELCOME SCREEN: SHOW FOR 2 SECONDS */
+  const welcomeScreen = document.getElementById('welcomeScreen');
+
+  setTimeout(function() {
+    welcomeScreen.classList.add('hide');
+  }, 2000);
+
+  /* IMAGE ZOOM */
   const lightbox = document.getElementById('mochiLightbox');
   const largeImage = document.getElementById('mochiLargeImage');
   const closeButton = document.getElementById('mochiClose');
+
   const productImages = document.querySelectorAll('.product-image');
 
   productImages.forEach(function(image) {
     image.addEventListener('click', function() {
+
+      if (!image.complete || image.naturalWidth === 0) {
+        return;
+      }
+
       largeImage.src = image.src;
       largeImage.alt = image.alt;
 
@@ -625,8 +704,9 @@ footer {
       closeLightbox();
     }
   });
+
 })();
 </script>
 
-</body> 
-/html>
+</body>
+</html>
