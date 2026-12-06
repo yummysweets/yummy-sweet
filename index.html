@@ -19,6 +19,28 @@ body {
   background: #fff7fa;
   color: #76515d;
   font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* SOFT SPARKLES */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .35;
+  background-image:
+    radial-gradient(circle, #d9a4b5 1px, transparent 1.5px),
+    radial-gradient(circle, #ffffff 1.5px, transparent 2px);
+  background-size: 95px 95px, 145px 145px;
+  background-position: 10px 15px, 55px 65px;
+  animation: sparkleBackground 12s ease-in-out infinite alternate;
+}
+
+@keyframes sparkleBackground {
+  from { opacity: .18; }
+  to { opacity: .42; }
 }
 
 /* WELCOME INTRO */
@@ -90,6 +112,7 @@ body {
 
 /* HEADER */
 header {
+  position: relative;
   text-align: center;
   padding: 65px 20px 45px;
   background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
@@ -160,10 +183,10 @@ header p {
 }
 
 .product:hover {
-  box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
+  box-shadow: 0 12px 28px rgba(170, 115, 135, .15);
 }
 
-/* ALL PRODUCT IMAGES SAME SQUARE SIZE */
+/* SAME IMAGE SIZE */
 .product-image-wrap {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -171,6 +194,7 @@ header p {
   background: #fff1f5;
 }
 
+/* GENTLE IMAGE MOVEMENT - NO ZOOM */
 .product-image {
   display: block;
   width: 100%;
@@ -178,14 +202,31 @@ header p {
   object-fit: cover;
   object-position: center;
   cursor: zoom-in;
-  transition: transform .65s cubic-bezier(.2,.7,.3,1),
-              filter .5s ease;
+  animation: gentleFloat 4.5s ease-in-out infinite;
+  will-change: transform;
 }
 
-/* ONLY THE IMAGE MOVES */
-.product:hover .product-image {
-  transform: scale(1.035) translateY(-3px);
-  filter: saturate(1.06);
+/* SMALL MOVEMENT ONLY */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* DIFFERENT ANIMATION TIMING */
+.product:nth-child(2n) .product-image {
+  animation-delay: .6s;
+}
+
+.product:nth-child(3n) .product-image {
+  animation-delay: 1.2s;
+}
+
+.product:nth-child(4n) .product-image {
+  animation-delay: 1.8s;
 }
 
 /* PRODUCT TEXT */
@@ -396,6 +437,14 @@ footer {
     letter-spacing: 3px;
   }
 }
+
+/* REDUCE MOVEMENT IF REQUESTED BY DEVICE */
+@media(prefers-reduced-motion: reduce) {
+  .product-image,
+  body::before {
+    animation: none;
+  }
+}
 </style>
 </head>
 
@@ -516,9 +565,11 @@ footer {
   <!-- 8. VANIL -->
   <div class="product">
     <div class="product-image-wrap">
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-7.jpg?v=1796494238"
-           alt="Vanil Mochi" class="product-image" loading="lazy">
-    </div>
+     <img
+  src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946658191_1158821376734122_8053643396085719375_n.jpg?v=1796585995"
+  alt="Sweet Yummy Mochi"
+  class="product-image"
+>    </div>
     <div class="product-info">
       <h3>Vanil</h3>
       <div class="price">700 ֏</div>
@@ -664,7 +715,6 @@ footer {
   setTimeout(function() {
     welcomeScreen.classList.add('hide');
   }, 2000);
-
 
   /* IMAGE ZOOM */
   const lightbox = document.getElementById('mochiLightbox');
