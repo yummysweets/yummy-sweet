@@ -88,6 +88,72 @@ body {
   }
 }
 
+/* SOFT FLOATING SPARKLES */
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.sparkle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  box-shadow:
+    0 0 5px rgba(255,255,255,.95),
+    0 0 12px rgba(235,170,195,.8),
+    0 0 20px rgba(235,170,195,.35);
+  animation: sparkleFloat linear infinite;
+}
+
+.sparkle::before,
+.sparkle::after {
+  content: "";
+  position: absolute;
+  background: rgba(255,255,255,.9);
+  border-radius: 5px;
+}
+
+.sparkle::before {
+  width: 1px;
+  height: 13px;
+  left: 2px;
+  top: -4px;
+}
+
+.sparkle::after {
+  width: 13px;
+  height: 1px;
+  left: -4px;
+  top: 2px;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    transform: translateY(35px) scale(.35) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: .65;
+  }
+  50% {
+    transform: translateY(-35px) scale(1) rotate(45deg);
+    opacity: .8;
+  }
+  80% {
+    opacity: .5;
+  }
+  100% {
+    transform: translateY(-100px) scale(.3) rotate(90deg);
+    opacity: 0;
+  }
+}
+
 /* HEADER */
 header {
   text-align: center;
@@ -332,6 +398,9 @@ footer {
 
 <body>
 
+<!-- FLOATING SPARKLES -->
+<div class="sparkle-layer" id="sparkleLayer"></div>
+
 <!-- WELCOME SCREEN -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-content">
@@ -388,7 +457,7 @@ footer {
   <div class="product">
     <div class="product-image-wrap">
       <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239"
-         alt="Tiramisu Mochi" class="product-image" loading="lazy">
+           alt="Tiramisu Mochi" class="product-image" loading="lazy">
     </div>
     <div class="product-info">
       <h3>Tiramisu</h3>
@@ -400,7 +469,7 @@ footer {
   <div class="product">
     <div class="product-image-wrap">
       <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424"
-         alt="Pistachio Mochi" class="product-image" loading="lazy">
+           alt="Pistachio Mochi" class="product-image" loading="lazy">
     </div>
     <div class="product-info">
       <h3>Pistachio</h3>
@@ -412,7 +481,7 @@ footer {
   <div class="product">
     <div class="product-image-wrap">
       <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239"
-         alt="Nutella Mochi" class="product-image" loading="lazy">
+           alt="Nutella Mochi" class="product-image" loading="lazy">
     </div>
     <div class="product-info">
       <h3>Nutella</h3>
@@ -580,6 +649,21 @@ footer {
   setTimeout(function() {
     welcomeScreen.classList.add('hide');
   }, 2000);
+
+  /* CREATE SOFT FLOATING SPARKLES */
+  const sparkleLayer = document.getElementById('sparkleLayer');
+
+  for (let i = 0; i < 24; i++) {
+    const sparkle = document.createElement('span');
+
+    sparkle.className = 'sparkle';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.top = Math.random() * 100 + '%';
+    sparkle.style.animationDuration = (6 + Math.random() * 8) + 's';
+    sparkle.style.animationDelay = (Math.random() * 8) + 's';
+
+    sparkleLayer.appendChild(sparkle);
+  }
 
 })();
 </script>
