@@ -6,122 +6,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yummy Sweet Menu</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
   background: #fff7fa;
   color: #76515d;
-  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
 }
 
-/* PAGE-WIDE WHITE SPARKLES */
-.page-sparkles {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.sparkle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 7px 2px rgba(255,255,255,.95);
-  animation: sparkleTwinkle 3s ease-in-out infinite;
-}
-
-.sparkle:nth-child(1) { top: 8%; left: 12%; animation-delay: .2s; }
-.sparkle:nth-child(2) { top: 18%; left: 82%; animation-delay: 1s; }
-.sparkle:nth-child(3) { top: 28%; left: 42%; animation-delay: 1.7s; }
-.sparkle:nth-child(4) { top: 38%; left: 93%; animation-delay: .6s; }
-.sparkle:nth-child(5) { top: 48%; left: 7%; animation-delay: 2s; }
-.sparkle:nth-child(6) { top: 58%; left: 68%; animation-delay: .8s; }
-.sparkle:nth-child(7) { top: 68%; left: 25%; animation-delay: 1.4s; }
-.sparkle:nth-child(8) { top: 78%; left: 88%; animation-delay: .4s; }
-.sparkle:nth-child(9) { top: 88%; left: 48%; animation-delay: 1.8s; }
-.sparkle:nth-child(10) { top: 12%; left: 57%; animation-delay: 2.2s; }
-.sparkle:nth-child(11) { top: 33%; left: 18%; animation-delay: .9s; }
-.sparkle:nth-child(12) { top: 63%; left: 51%; animation-delay: 1.2s; }
-.sparkle:nth-child(13) { top: 92%; left: 14%; animation-delay: .3s; }
-.sparkle:nth-child(14) { top: 23%; left: 70%; animation-delay: 1.6s; }
-.sparkle:nth-child(15) { top: 73%; left: 76%; animation-delay: 2.1s; }
-.sparkle:nth-child(16) { top: 43%; left: 34%; animation-delay: .5s; }
-
-@keyframes sparkleTwinkle {
-  0%, 100% {
-    opacity: .2;
-    transform: scale(.6);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.5);
-  }
-}
-
-/* WELCOME SCREEN */
+/* WELCOME INTRO */
 .welcome-screen {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 9999999;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  flex-direction: column;
   text-align: center;
   background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
-  transition: opacity 1s ease, visibility 1s ease;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .8s ease, visibility .8s ease;
 }
 
 .welcome-screen.hide {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .welcome-content {
-  padding: 30px;
+  padding: 20px;
   animation: welcomeAppear 1.2s ease both;
 }
 
 .welcome-small {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #b58b99;
-  margin-bottom: 22px;
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: #b77f91;
+  margin-bottom: 20px;
 }
 
 .welcome-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(42px, 8vw, 76px);
+  font-size: clamp(42px, 8vw, 72px);
   line-height: 1.05;
+  font-weight: 400;
   color: #805867;
+  letter-spacing: 2px;
 }
 
 .welcome-line {
   width: 65px;
   height: 1px;
   background: #b77f91;
-  margin: 28px auto;
+  margin: 25px auto;
 }
 
 .welcome-bottom {
   font-size: 10px;
-  letter-spacing: 4px;
+  letter-spacing: 5px;
   color: #b58b99;
 }
 
 @keyframes welcomeAppear {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -131,89 +90,85 @@ body {
 
 /* HEADER */
 header {
-  padding: 45px 20px 38px;
   text-align: center;
+  padding: 65px 20px 45px;
   background: linear-gradient(135deg, #fff1f5, #f9dfe8, #fff7fa);
-  border-bottom: 1px solid #f2dce4;
 }
 
 .logo {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  letter-spacing: 3px;
-  color: #805867;
-  margin-bottom: 12px;
+  font-size: 19px;
+  letter-spacing: 7px;
+  color: #b77f91;
+  text-transform: uppercase;
+  margin-bottom: 18px;
 }
 
 header h1 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(43px, 7vw, 68px);
-  font-weight: 500;
-  margin: 0;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 400;
   color: #805867;
 }
 
 header p {
-  font-size: 10px;
-  letter-spacing: 5px;
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 3px;
   color: #b58b99;
-  margin-top: 14px;
 }
 
 /* MENU TITLE */
 .menu-title {
   text-align: center;
-  padding: 48px 15px 25px;
+  padding: 45px 15px 25px;
 }
 
 .menu-title h2 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 39px;
-  font-weight: 500;
+  font-size: 38px;
+  font-weight: 400;
   color: #805867;
-  margin: 0 0 10px;
 }
 
 .menu-title p {
-  font-size: 9px;
-  letter-spacing: 3px;
+  font-size: 12px;
+  letter-spacing: 2px;
   color: #b58b99;
-  margin: 0;
+  margin-top: 8px;
 }
 
 /* PRODUCT GRID */
-.menu-container {
-  max-width: 1180px;
-  padding: 15px 25px 65px;
+.menu {
+  max-width: 1150px;
   margin: auto;
-}
-
-.menu-grid {
+  padding: 20px 25px 70px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
 }
 
+/* PRODUCT CARD */
 .product {
-  background: #fff;
-  border: 1px solid #f1e1e6;
-  padding: 12px 12px 20px;
-  text-align: center;
-  transition: transform .35s ease, box-shadow .35s ease;
+  min-width: 0;
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 5px 22px rgba(170, 115, 135, .08);
+  transition: box-shadow .35s ease;
 }
 
 .product:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(128,88,103,.10);
+  box-shadow: 0 15px 35px rgba(170, 115, 135, .18);
 }
 
+/* ALL PRODUCT IMAGES SAME SQUARE SIZE */
 .product-image-wrap {
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #fff1f5;
-  cursor: zoom-in;
 }
 
 .product-image {
@@ -221,78 +176,90 @@ header p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .65s cubic-bezier(.2,.7,.3,1), filter .5s ease;
+  object-position: center;
+  cursor: zoom-in;
+  transition: transform .65s cubic-bezier(.2,.7,.3,1),
+              filter .5s ease;
 }
 
+/* ONLY THE IMAGE MOVES */
 .product:hover .product-image {
   transform: scale(1.035) translateY(-3px);
   filter: saturate(1.06);
 }
 
-.product h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
-  font-weight: 600;
-  color: #805867;
-  margin: 17px 0 5px;
+/* PRODUCT TEXT */
+.product-info {
+  text-align: center;
+  padding: 20px 15px 25px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.product-price {
-  font-size: 13px;
-  letter-spacing: 1px;
+.product h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #805867;
+  margin-bottom: 8px;
+}
+
+.price {
   color: #b77f91;
+  font-size: 16px;
+  letter-spacing: 1px;
+  font-weight: 500;
 }
 
 /* CONTACT */
 .contact-info {
-  text-align: center;
-  padding: 45px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 35px;
+  padding: 25px 15px;
   background: #fff7fa;
-  border-top: 1px solid #f2dce4;
-}
-
-.contact-info h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  font-weight: 500;
-  color: #805867;
-  margin: 0 0 20px;
+  border-top: 1px solid #f1dce4;
 }
 
 .contact-info a {
-  display: block;
-  color: #9b7180;
+  color: #805867;
   text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin: 12px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
   transition: color .3s ease;
 }
 
 .contact-info a:hover {
-  color: #805867;
+  color: #b77f91;
 }
 
 /* FOOTER */
 footer {
-  text-align: center;
-  padding: 23px 15px;
   background: #f9e8ee;
-  color: #9b7180;
-  font-size: 11px;
+  text-align: center;
+  padding: 30px 15px;
+  color: #a77d8b;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
   letter-spacing: 1px;
 }
 
-/* LIGHTBOX */
+/* IMAGE ZOOM */
 .mochi-lightbox {
+  display: none;
   position: fixed;
   inset: 0;
-  z-index: 200;
-  display: none;
-  align-items: center;
+  z-index: 999999;
+  background: rgba(35, 20, 28, .92);
   justify-content: center;
+  align-items: center;
   padding: 25px;
-  background: rgba(48, 29, 37, .88);
 }
 
 .mochi-lightbox.active {
@@ -300,81 +267,133 @@ footer {
 }
 
 .mochi-lightbox img {
-  max-width: min(90vw, 700px);
-  max-height: 85vh;
+  max-width: 90%;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
   object-fit: contain;
-  border: 5px solid white;
+  border-radius: 12px;
   box-shadow: 0 15px 50px rgba(0,0,0,.3);
-  animation: imageAppear .3s ease;
-}
-
-@keyframes imageAppear {
-  from {
-    opacity: 0;
-    transform: scale(.94);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  animation: mochiZoom .3s ease;
 }
 
 .mochi-lightbox-close {
   position: absolute;
-  top: 20px;
-  right: 28px;
-  background: transparent;
-  border: none;
+  top: 18px;
+  right: 25px;
   color: white;
-  font-size: 42px;
+  font-size: 40px;
   cursor: pointer;
+  background: none;
+  border: none;
   line-height: 1;
+  padding: 5px 10px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-  .menu-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+@keyframes mochiZoom {
+  from {
+    transform: scale(.75);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
-@media (max-width: 850px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 17px;
-  }
-
-  .menu-container {
-    padding-left: 15px;
-    padding-right: 15px;
+/* TABLET */
+@media(max-width:1024px) {
+  .menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
+/* SMALL TABLET */
+@media(max-width:850px) {
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 15px;
+  }
+}
+
+/* MOBILE */
+@media(max-width:480px) {
   header {
-    padding: 35px 15px 30px;
+    padding: 48px 15px 35px;
+  }
+
+  .logo {
+    font-size: 15px;
+    letter-spacing: 5px;
+  }
+
+  header h1 {
+    font-size: 48px;
+  }
+
+  header p {
+    font-size: 11px;
+    letter-spacing: 2px;
   }
 
   .menu-title {
-    padding-top: 38px;
+    padding: 35px 12px 20px;
   }
 
   .menu-title h2 {
-    font-size: 33px;
+    font-size: 32px;
+  }
+
+  .menu {
+    gap: 12px;
+    padding: 12px;
   }
 
   .product {
-    padding: 8px 8px 15px;
+    border-radius: 10px;
   }
 
   .product h3 {
     font-size: 20px;
-    margin-top: 12px;
   }
 
-  .product-price {
-    font-size: 12px;
+  .product-info {
+    padding: 13px 8px 16px;
+    min-height: 82px;
+  }
+
+  .price {
+    font-size: 14px;
+  }
+
+  .contact-info {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .contact-info a {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .mochi-lightbox {
+    padding: 15px;
+  }
+
+  .mochi-lightbox img {
+    max-width: 95%;
+    max-height: 82vh;
+  }
+
+  .welcome-small {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+
+  .welcome-bottom {
+    font-size: 9px;
+    letter-spacing: 3px;
   }
 }
 </style>
@@ -382,32 +401,12 @@ footer {
 
 <body>
 
-<!-- WHITE SPARKLES ACROSS THE WHOLE PAGE -->
-<div class="page-sparkles" aria-hidden="true">
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-  <span class="sparkle"></span>
-</div>
-
-<!-- WELCOME -->
+<!-- WELCOME SCREEN -->
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-content">
     <div class="welcome-small">A LITTLE MOMENT OF SWEETNESS</div>
     <div class="welcome-title">
-      Welcome to<br>Our Yummy Sweet
+      Welcome to<br> Our Yummy Sweet
     </div>
     <div class="welcome-line"></div>
     <div class="welcome-bottom">MADE WITH LOVE ♡</div>
@@ -427,152 +426,214 @@ footer {
   <p>A LITTLE SWEETNESS FOR EVERY MOMENT</p>
 </section>
 
-<!-- PRODUCTS -->
-<main class="menu-container">
-  <div class="menu-grid">
+<!-- MENU PRODUCTS -->
+<main class="menu" id="menu">
 
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081" alt="Caramel Mochi">
-      </div>
-      <h3>Caramel</h3>
-      <div class="product-price">900 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="images/blueberry.jpg" alt="Blueberry Mochi">
-      </div>
-      <h3>Blueberry</h3>
-      <div class="product-price">900 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239" alt="Tiramisu Mochi">
-      </div>
-      <h3>Tiramisu</h3>
-      <div class="product-price">900 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424" alt="Pistachio Mochi">
-      </div>
-      <h3>Pistachio</h3>
-      <div class="product-price">900 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239" alt="Nutella Mochi">
-      </div>
-      <h3>Nutella</h3>
-      <div class="product-price">900 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="images/raffaello.jpg" alt="Raffaello Mochi">
-      </div>
-      <h3>Raffaello</h3>
-      <div class="product-price">900 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684766_1505498428153942_2361448040141123376_n.jpg?v=1796497475" alt="Cherry Mochi">
-      </div>
-      <h3>Cherry</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
+  <!-- 1. CARAMEL -->
   <div class="product">
-  <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946658191_1158821376734122_8053643396085719375_n.jpg?v=1796585995"
-    alt="Sweet Yummy Mochi"
-    class="product-image"
-  >
-  <div class="product-info">
-    <h3>Ham</h3>
-    <div class="price">700 ֏</div>
-    <h3>Vanil</h3>
-      <div class="product-price">700 ֏</div>
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081"
+           alt="Caramel Mochi" class="product-image" loading="lazy">
     </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="images/lemon.jpg" alt="Lemon Mochi">
-      </div>
-      <h3>Lemon</h3>
-      <div class="product-price">700 ֏</div>
+    <div class="product-info">
+      <h3>Caramel</h3>
+      <div class="price">900 ֏</div>
     </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="images/pineapple.jpg" alt="Pineapple Mochi">
-      </div>
-      <h3>Pineapple</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-4.jpg?v=1796494239" alt="Oreo Mochi">
-      </div>
-      <h3>Oreo</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1_1e2898ff-466a-4299-8dad-457bd912972b.jpg?v=1796494239" alt="Berry Mix Mochi">
-      </div>
-      <h3>Berry Mix</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-3.jpg?v=1796494239" alt="Bubble Gum Mochi">
-      </div>
-      <h3>Bubble Gum</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown.jpg?v=1796494239" alt="Strawberry Cheesecake Mochi">
-      </div>
-      <h3>Strawberry Cheesecake</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-2.jpg?v=1796494239" alt="Mango Passionfruit Mochi">
-      </div>
-      <h3>Mango Passionfruit</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
-    <div class="product">
-      <div class="product-image-wrap">
-        <img class="product-image" src="images/raspberry-coconut.jpg" alt="Raspberry Coconut Mochi">
-      </div>
-      <h3>Raspberry Coconut</h3>
-      <div class="product-price">700 ֏</div>
-    </div>
-
   </div>
+
+  <!-- 2. BLUEBERRY -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="images/blueberry.jpg"
+           alt="Blueberry Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Blueberry</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <!-- 3. TIRAMISU -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239"
+           alt="Tiramisu Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Tiramisu</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <!-- 4. PISTACHIO -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424"
+           alt="Pistachio Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Pistachio</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <!-- 5. NUTELLA -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-6.jpg?v=1796494239"
+           alt="Nutella Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Nutella</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <!-- 6. RAFFAELLO -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="images/raffaello.jpg"
+           alt="Raffaello Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Raffaello</h3>
+      <div class="price">900 ֏</div>
+    </div>
+  </div>
+
+  <!-- 7. CHERRY -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684766_1505498428153942_2361448040141123376_n.jpg?v=1796497475"
+           alt="Cherry Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Cherry</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 8. VANIL -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-7.jpg?v=1796494238"
+           alt="Vanil Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Vanil</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 9. LEMON -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="images/lemon.jpg"
+           alt="Lemon Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Lemon</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 10. PINEAPPLE -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="images/pineapple.jpg"
+           alt="Pineapple Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Pineapple</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 11. OREO -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-4.jpg?v=1796494239"
+           alt="Oreo Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Oreo</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 12. BERRY MIX -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-1_1e2898ff-466a-4299-8dad-457bd912972b.jpg?v=1796494239"
+           alt="Berry Mix Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Berry Mix</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 13. BUBBLE GUM -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-3.jpg?v=1796494239"
+           alt="Bubble Gum Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Bubble Gum</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 14. STRAWBERRY CHEESECAKE -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown.jpg?v=1796494239"
+           alt="Strawberry Cheesecake Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Strawberry Cheesecake</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 15. MANGO PASSIONFRUIT -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-2.jpg?v=1796494239"
+           alt="Mango Passionfruit Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Mango Passionfruit</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
+  <!-- 16. RASPBERRY COCONUT -->
+  <div class="product">
+    <div class="product-image-wrap">
+      <img src="images/raspberry-coconut.jpg"
+           alt="Raspberry Coconut Mochi" class="product-image" loading="lazy">
+    </div>
+    <div class="product-info">
+      <h3>Raspberry Coconut</h3>
+      <div class="price">700 ֏</div>
+    </div>
+  </div>
+
 </main>
 
 <!-- CONTACT -->
-<section class="contact-info">
- <a href="tel:+37499333489">CALL: +374 99 333489</a>
-  <a href="https://www.instagram.com/__yummy_sweet__/" target="_blank" rel="noopener">
+<div class="contact-info">
+  <a href="tel:+37499333489">
+    CALL: +374 99 333489
+  </a>
+
+  <a href="https://www.instagram.com/__yummy_sweet__/"
+     target="_blank" rel="noopener">
     INSTAGRAM: @__yummy_sweet__
   </a>
-</section>
+</div>
 
 <!-- FOOTER -->
 <footer>
@@ -580,54 +641,74 @@ footer {
 </footer>
 
 <!-- IMAGE LIGHTBOX -->
-<div class="mochi-lightbox" id="mochiLightbox" role="dialog" aria-modal="true" aria-label="Enlarged Mochi image">
-  <button class="mochi-lightbox-close" id="mochiClose" aria-label="Close image" type="button">&times;</button>
+<div class="mochi-lightbox" id="mochiLightbox"
+     role="dialog" aria-modal="true"
+     aria-label="Enlarged Mochi image">
+
+  <button class="mochi-lightbox-close"
+          id="mochiClose"
+          aria-label="Close image"
+          type="button">
+    &times;
+  </button>
+
   <img id="mochiLargeImage" src="" alt="Mochi enlarged">
 </div>
 
 <script>
-/* WELCOME DISAPPEARS AFTER 2 SECONDS */
-window.addEventListener('load', function() {
+(function() {
+
+  /* WELCOME SCREEN: SHOW FOR 2 SECONDS */
+  const welcomeScreen = document.getElementById('welcomeScreen');
+
   setTimeout(function() {
-    document.getElementById('welcomeScreen').classList.add('hide');
+    welcomeScreen.classList.add('hide');
   }, 2000);
-});
 
-/* IMAGE LIGHTBOX */
-const lightbox = document.getElementById('mochiLightbox');
-const largeImage = document.getElementById('mochiLargeImage');
-const closeButton = document.getElementById('mochiClose');
 
-document.querySelectorAll('.product-image').forEach(function(img) {
-  img.addEventListener('click', function() {
-    if (!img.complete || img.naturalWidth === 0) return;
+  /* IMAGE ZOOM */
+  const lightbox = document.getElementById('mochiLightbox');
+  const largeImage = document.getElementById('mochiLargeImage');
+  const closeButton = document.getElementById('mochiClose');
 
-    largeImage.src = img.src;
-    largeImage.alt = img.alt;
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
+  const productImages = document.querySelectorAll('.product-image');
+
+  productImages.forEach(function(image) {
+    image.addEventListener('click', function() {
+
+      if (!image.complete || image.naturalWidth === 0) {
+        return;
+      }
+
+      largeImage.src = image.src;
+      largeImage.alt = image.alt;
+
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
   });
-});
 
-function closeLightbox() {
-  lightbox.classList.remove('active');
-  largeImage.src = '';
-  document.body.style.overflow = '';
-}
-
-closeButton.addEventListener('click', closeLightbox);
-
-lightbox.addEventListener('click', function(event) {
-  if (event.target === lightbox) {
-    closeLightbox();
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    largeImage.src = '';
+    document.body.style.overflow = '';
   }
-});
 
-document.addEventListener('keydown', function(event) {
-  if (event.key === 'Escape') {
-    closeLightbox();
-  }
-});
+  closeButton.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', function(event) {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeLightbox();
+    }
+  });
+
+})();
 </script>
 
 </body>
