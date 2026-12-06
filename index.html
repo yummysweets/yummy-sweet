@@ -10,11 +10,12 @@
 
 <style>
 :root {
-  --pink: #e9aebd;
-  --dark-pink: #bd8295;
-  --cream: #fff9f8;
-  --text: #59434c;
-  --light: #fffefe;
+  --pink: #f9dfe8;
+  --dark-pink: #b77f91;
+  --cream: #fff7fa;
+  --text: #76515d;
+  --heading: #805867;
+  --white: #ffffff;
 }
 
 * {
@@ -29,31 +30,26 @@ html {
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(
-    180deg,
-    #fffafa 0%,
-    #fff5f7 50%,
-    #fffafa 100%
-  );
+  background: #fff7fa;
   color: var(--text);
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
 }
 
-/* TINY, SOFT WHITE SPARKLES */
+/* SOFT WHITE SPARKLES */
 body::before {
   content: "";
   position: fixed;
   inset: -10px;
   pointer-events: none;
   z-index: 5;
-  opacity: 0.32;
+  opacity: .38;
 
   background-image:
-    radial-gradient(circle, rgba(255,255,255,0.95) 1px, transparent 1.5px),
-    radial-gradient(circle, rgba(255,255,255,0.85) 0.8px, transparent 1.4px),
-    radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1.6px);
+    radial-gradient(circle, rgba(255,255,255,.98) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,255,255,.9) .8px, transparent 1.4px),
+    radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.6px);
 
   background-size:
     115px 125px,
@@ -70,17 +66,11 @@ body::before {
 
 @keyframes sparkleDrift {
   0%, 100% {
-    background-position:
-      10px 20px,
-      55px 65px,
-      95px 35px;
+    background-position: 10px 20px, 55px 65px, 95px 35px;
   }
 
   50% {
-    background-position:
-      15px 25px,
-      50px 60px,
-      100px 40px;
+    background-position: 15px 25px, 50px 60px, 100px 40px;
   }
 }
 
@@ -105,9 +95,9 @@ footer {
 
   background: linear-gradient(
     145deg,
-    #fff8fa,
-    #fcebf0,
-    #fffafa
+    #fff1f5,
+    #f9dfe8,
+    #fff7fa
   );
 
   transition: opacity 1s ease, visibility 1s ease;
@@ -126,7 +116,7 @@ footer {
 .welcome-small {
   font-size: 10px;
   letter-spacing: 5px;
-  color: #bd8295;
+  color: #b77f91;
   margin-bottom: 20px;
 }
 
@@ -134,7 +124,7 @@ footer {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(42px, 8vw, 76px);
   font-weight: 500;
-  color: #755260;
+  color: #805867;
   line-height: 1.1;
 }
 
@@ -148,7 +138,7 @@ footer {
 .welcome-bottom {
   font-size: 10px;
   letter-spacing: 4px;
-  color: #a77b8a;
+  color: #a77d8b;
 }
 
 @keyframes welcomeAppear {
@@ -173,7 +163,7 @@ header {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(42px, 7vw, 68px);
   font-weight: 600;
-  color: #805b69;
+  color: #805867;
   letter-spacing: 2px;
 }
 
@@ -181,7 +171,7 @@ header {
   margin-top: 7px;
   font-size: 9px;
   letter-spacing: 5px;
-  color: #b58a98;
+  color: #b58b99;
 }
 
 /* MENU TITLE */
@@ -194,21 +184,20 @@ header {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(35px, 5vw, 48px);
   font-weight: 500;
-  color: #765260;
+  color: #805867;
 }
 
 .menu-title p {
   margin-top: 8px;
   font-size: 9px;
   letter-spacing: 3px;
-  color: #b48a98;
+  color: #b58b99;
 }
 
 /* PRODUCT GRID */
 .menu {
   width: min(1180px, 92%);
   margin: 0 auto;
-
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px 23px;
@@ -218,13 +207,13 @@ header {
   min-width: 0;
   text-align: center;
 
-  background: rgba(255,255,255,.78);
+  background: rgba(255,255,255,.92);
   border: 1px solid rgba(224,190,201,.48);
-  border-radius: 5px;
+  border-radius: 8px;
 
   padding: 12px 12px 18px;
 
-  box-shadow: 0 5px 20px rgba(145,103,119,.045);
+  box-shadow: 0 5px 22px rgba(170,115,135,.08);
 
   transition:
     box-shadow .3s ease,
@@ -232,17 +221,17 @@ header {
 }
 
 .product:hover {
-  box-shadow: 0 7px 23px rgba(145,103,119,.09);
+  box-shadow: 0 10px 28px rgba(170,115,135,.14);
   border-color: rgba(210,165,182,.7);
 }
 
-/* IMAGE SIZE NEVER CHANGES */
+/* SAME IMAGE SIZE */
 .product-image-wrap {
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #fff7f9;
-  border-radius: 3px;
+  background: #fff7fa;
+  border-radius: 5px;
   position: relative;
 }
 
@@ -250,11 +239,9 @@ header {
   display: block;
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center;
-
-  border-radius: 3px;
+  border-radius: 5px;
 
   animation: tinyImageMove 7s ease-in-out infinite;
   transform: translateY(0);
@@ -272,7 +259,7 @@ header {
   }
 }
 
-/* DIFFERENT TIMING FOR EACH IMAGE */
+/* DIFFERENT TIMING */
 .product:nth-child(3n) .product-image {
   animation-delay: 1.5s;
 }
@@ -281,7 +268,7 @@ header {
   animation-delay: 3s;
 }
 
-/* NO ZOOM ON HOVER */
+/* NO ZOOM */
 .product:hover .product-image {
   transform: translateY(-2px);
 }
@@ -291,7 +278,7 @@ header {
   font-family: 'Cormorant Garamond', serif;
   font-size: 24px;
   font-weight: 600;
-  color: #765260;
+  color: #805867;
   margin-top: 14px;
   line-height: 1.2;
 }
@@ -299,8 +286,9 @@ header {
 .product-price {
   font-size: 13px;
   letter-spacing: 1px;
-  color: #b17f90;
+  color: #b77f91;
   margin-top: 7px;
+  font-weight: 500;
 }
 
 /* CONTACT */
@@ -310,20 +298,20 @@ header {
   padding: 30px 20px;
   text-align: center;
 
-  border-top: 1px solid #ead4dc;
-  border-bottom: 1px solid #ead4dc;
+  border-top: 1px solid #f1dce4;
+  border-bottom: 1px solid #f1dce4;
 }
 
 .contact-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: 31px;
-  color: #765260;
+  color: #805867;
   margin-bottom: 18px;
 }
 
 .contact-info a {
   display: block;
-  color: #a77b8a;
+  color: #805867;
   text-decoration: none;
   font-size: 11px;
   letter-spacing: 1.5px;
@@ -332,14 +320,14 @@ header {
 }
 
 .contact-info a:hover {
-  color: #765260;
+  color: #b77f91;
 }
 
 /* FOOTER */
 footer {
   text-align: center;
   padding: 10px 15px 35px;
-  color: #a98290;
+  color: #a77d8b;
   font-size: 10px;
   letter-spacing: 2px;
 }
@@ -600,8 +588,8 @@ footer {
   Yummy Sweet — Made with Love ♡
 </footer>
 
+<!-- WELCOME TIMER -->
 <script>
-/* SHOW WELCOME SCREEN FOR 2 SECONDS */
 window.addEventListener('load', function() {
   setTimeout(function() {
     const welcome = document.getElementById('welcome-screen');
