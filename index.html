@@ -361,5 +361,91 @@ footer {
   Yummy Sweet — Made with Love ♡
 </footer>
 
+<style>
+.product-image {
+  cursor: zoom-in;
+}
+
+/* Մեծացված նկարի ֆոն */
+.mochi-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(35, 20, 28, 0.88);
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.mochi-lightbox.active {
+  display: flex;
+}
+
+.mochi-lightbox img {
+  max-width: 90%;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.3);
+  animation: mochiZoom .3s ease;
+}
+
+.mochi-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+@keyframes mochiZoom {
+  from { transform: scale(.75); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<div class="mochi-lightbox" id="mochiLightbox">
+  <button class="mochi-lightbox-close" id="mochiClose" aria-label="Close">&times;</button>
+  <img id="mochiLargeImage" src="" alt="Mochi enlarged">
+</div>
+
+<script>
+(function () {
+  const lightbox = document.getElementById('mochiLightbox');
+  const largeImage = document.getElementById('mochiLargeImage');
+  const closeButton = document.getElementById('mochiClose');
+
+  document.querySelectorAll('.product-image').forEach(function(image) {
+    image.addEventListener('click', function() {
+      largeImage.src = image.src;
+      largeImage.alt = image.alt;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    largeImage.src = '';
+    document.body.style.overflow = '';
+  }
+
+  closeButton.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', function(event) {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') closeLightbox();
+  });
+})();
+</script>
 </body> 
 </html>
