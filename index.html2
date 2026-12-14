@@ -1,1 +1,421 @@
 
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Տաթևիկ Մարկոսյան | Քիթ-կոկորդ-ականջաբան</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #477c91;
+  --dark: #203c4a;
+  --light: #f1f7f9;
+  --text: #344b56;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans Armenian', sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.8;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 20px rgba(30,60,75,.06);
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--dark);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 13px;
+  transition: .3s;
+}
+
+nav a:hover { color: var(--blue); }
+
+.hero {
+  background: linear-gradient(120deg,#f3f8fa,#e5f0f4);
+  padding: 85px 7%;
+}
+
+.hero-inner {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(34px,5vw,57px);
+  line-height: 1.3;
+  color: var(--dark);
+  margin: 20px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  color: #617782;
+  margin-bottom: 28px;
+}
+
+.photo-frame {
+  height: 440px;
+  border-radius: 180px 180px 25px 25px;
+  overflow: hidden;
+  background: #dceaf0;
+  box-shadow: 0 20px 55px rgba(45,85,105,.13);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 14px 27px;
+  border-radius: 40px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--dark);
+  transform: translateY(-3px);
+}
+
+section { padding: 85px 7%; }
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title span {
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.section-title h2 {
+  color: var(--dark);
+  font-size: 32px;
+  margin-top: 10px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-box {
+  background: var(--light);
+  padding: 35px;
+  border-radius: 20px;
+}
+
+.about-box h3 {
+  color: var(--dark);
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.experience { background: var(--light); }
+
+.timeline {
+  max-width: 780px;
+  margin: auto;
+}
+
+.item {
+  position: relative;
+  border-left: 2px solid #a8c6d3;
+  padding: 0 0 35px 28px;
+  margin-left: 10px;
+}
+
+.item:before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--blue);
+  left: -8px;
+  top: 8px;
+}
+
+.date {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.item h3 {
+  color: var(--dark);
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+
+.edu-card {
+  padding: 27px;
+  border: 1px solid #e3edf1;
+  border-radius: 18px;
+  transition: .3s;
+  background: white;
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(40,80,100,.08);
+}
+
+.edu-card h3 {
+  color: var(--dark);
+  margin: 8px 0;
+}
+
+.contact {
+  background: linear-gradient(120deg,#203c4a,#477c91);
+  color: white;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.contact p { margin: 10px 0; }
+
+.contact .btn {
+  background: white;
+  color: var(--dark);
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #71858e;
+  font-size: 12px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:750px) {
+  nav { flex-direction: column; }
+  nav a { margin: 0 7px; font-size: 11px; }
+  .hero-inner, .about { grid-template-columns: 1fr; }
+  .photo-frame { height: 350px; max-width: 330px; margin: auto; }
+  .education-grid { grid-template-columns: 1fr; }
+  section { padding: 65px 6%; }
+  .hero { padding: 60px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="logo">Տաթևիկ Մարկոսյան</div>
+  <div>
+    <a href="#about">Իմ մասին</a>
+    <a href="#experience">Փորձ</a>
+    <a href="#education">Կրթություն</a>
+    <a href="#contact">Կապ</a>
+  </div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-inner">
+  <div class="reveal">
+    <span class="eyebrow">ԲԺՇԿԱԿԱՆ ՄԱՍՆԱԳԻՏՈՒԹՅՈՒՆ</span>
+    <h1>Տաթևիկ<br>Մարկոսյան</h1>
+    <p>Քիթ-կոկորդ-ականջաբան (ԼՕՌ)</p>
+    <a class="btn" href="tel:+37412345678">Կապ հաստատել</a>
+  </div>
+
+  <div class="photo-frame reveal">
+    <img src="doctor.jpg" alt="Տաթևիկ Մարկոսյան"
+    onerror="this.style.display='none';">
+  </div>
+</div>
+</section>
+
+<section id="about">
+<div class="container about">
+  <div class="reveal">
+    <span class="eyebrow">ABOUT ME</span>
+    <h2 style="font-size:32px;color:#203c4a;margin:12px 0 20px">
+      Բարի գալուստ իմ մասնագիտական էջ
+    </h2>
+    <p>
+      Ես Տաթևիկ Մարկոսյանն եմ՝ քիթ-կոկորդ-ականջաբան։
+      Այս էջում կարող եք ծանոթանալ իմ մասնագիտական
+      փորձին, կրթությանը և աշխատանքային գործունեությանը։
+    </p>
+  </div>
+
+  <div class="about-box reveal">
+    <h3>Մասնագիտական տվյալներ</h3>
+    <p><strong>Անուն՝</strong> Տաթևիկ Մարկոսյան</p>
+    <p><strong>Մասնագիտություն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
+    <p><strong>Պաշտոն՝</strong> Քիթ-կոկորդ-ականջաբան</p>
+    <p><strong>Հեռախոս՝</strong> +374 12 345 678</p>
+  </div>
+</div>
+</section>
+
+<section class="experience" id="experience">
+<div class="container">
+  <div class="section-title">
+    <span>PROFESSIONAL EXPERIENCE</span>
+    <h2>Աշխատանքային փորձ</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="item reveal">
+      <div class="date">03.2022 – 02.2023</div>
+      <h3>Դա Վինչի կլինիկա՝ «Լսողության ակադեմիա»</h3>
+      <p>
+        Քիթ-կոկորդ-ականջաբան, մասնագիտացված
+        լսապրոթեզավորման մեջ։
+      </p>
+    </div>
+
+    <div class="item reveal">
+      <div class="date">02.2023 – մինչ օրս</div>
+      <h3>Wigmore Hospital For Children</h3>
+      <p>Մանկական քիթ-կոկորդ-ականջաբան։</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+  <div class="section-title">
+    <span>EDUCATION</span>
+    <h2>Կրթություն</h2>
+  </div>
+
+  <div class="education-grid">
+    <div class="edu-card reveal">
+      <span class="date">2012 – 2018</span>
+      <h3>Երևանի Մխիթար Հերացու անվան պետական բժշկական համալսարան</h3>
+      <p>Բուժական գործ։</p>
+    </div>
+
+    <div class="edu-card reveal">
+      <span class="date">2018 – 2022</span>
+      <h3>«Էրեբունի» բժշկական կենտրոն</h3>
+      <p>Քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։</p>
+    </div>
+
+    <div class="edu-card reveal">
+      <span class="date">2022</span>
+      <h3>«Մուրացան» Հ.Հ.</h3>
+      <p>Մանկական քիթ-կոկորդ-ականջաբանության կլինիկական օրդինատոր։</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container reveal">
+  <h2>Կապ հաստատել</h2>
+  <p>Տաթևիկ Մարկոսյան</p>
+  <p>Քիթ-կոկորդ-ականջաբան</p>
+  <p>Հեռախոս՝ +374 12 345 678</p>
+  <a class="btn" href="tel:+37412345678">Զանգահարել</a>
+</div>
+</section>
+</main>
+
+<footer>
+© 2026 Տաթևիկ Մարկոսյան · Բոլոր իրավունքները պաշտպանված են։
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
