@@ -4,419 +4,448 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yummy Sweet</title>
+<title>Yummy Sweet Menu</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink:#f9dfe8;
-  --dark-pink:#b77f91;
-  --cream:#fff7fa;
-  --text:#76515d;
-  --heading:#805867;
-  --white:#fff;
+  --pink: #f9dfe8;
+  --dark-pink: #b77f91;
+  --cream: #fff7fa;
+  --text: #76515d;
+  --heading: #805867;
+  --white: #ffffff;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
 body {
-  font-family:'Poppins',sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  overflow-x:hidden;
-  position:relative;
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
 }
 
+/* SPARKLES */
 body::before {
-  content:"";
-  position:fixed;
-  inset:-10px;
-  pointer-events:none;
-  z-index:5;
-  opacity:.35;
+  content: "";
+  position: fixed;
+  inset: -10px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .35;
   background-image:
-    radial-gradient(circle,white 1px,transparent 1.5px),
-    radial-gradient(circle,rgba(255,255,255,.9) .8px,transparent 1.4px);
-  background-size:115px 125px,165px 155px;
-  animation:sparkle 28s ease-in-out infinite;
+    radial-gradient(circle, white 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,255,255,.9) .8px, transparent 1.4px);
+  background-size: 115px 125px, 165px 155px;
+  animation: sparkleDrift 25s ease-in-out infinite;
 }
 
-@keyframes sparkle {
-  0%,100% {background-position:10px 20px,55px 65px}
-  50% {background-position:15px 25px,50px 60px}
+@keyframes sparkleDrift {
+  0%,100% { background-position: 10px 20px,55px 65px; }
+  50% { background-position: 20px 30px,45px 55px; }
 }
 
-header,main,section,footer,nav {
-  position:relative;
-  z-index:2;
+header, section, main, footer {
+  position: relative;
+  z-index: 2;
 }
 
 /* WELCOME */
 #welcome-screen {
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  background:linear-gradient(145deg,#fff1f5,#f9dfe8,#fff7fa);
-  transition:opacity 1s ease,visibility 1s ease;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(145deg,#fff1f5,#f9dfe8,#fff7fa);
+  transition: opacity 1s ease, visibility 1s ease;
 }
+
 #welcome-screen.hide {
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
+
 .welcome-content {
-  padding:25px;
-  animation:appear 1.5s ease both;
+  padding: 25px;
+  animation: welcomeAppear 1.5s ease both;
 }
+
 .welcome-small {
-  font-size:10px;
-  letter-spacing:5px;
-  color:var(--dark-pink);
-  margin-bottom:20px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--dark-pink);
+  margin-bottom: 20px;
 }
+
 .welcome-content h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(42px,8vw,76px);
-  font-weight:500;
-  color:var(--heading);
-  line-height:1.1;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(42px,8vw,76px);
+  font-weight: 500;
+  color: var(--heading);
+  line-height: 1.1;
 }
+
 .welcome-line {
-  width:65px;
-  height:1px;
-  background:#d5a5b4;
-  margin:25px auto;
+  width: 65px;
+  height: 1px;
+  background: #d5a5b4;
+  margin: 25px auto;
 }
+
 .welcome-bottom {
-  font-size:10px;
-  letter-spacing:4px;
-  color:#a77d8b;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #a77d8b;
 }
-@keyframes appear {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
+
+@keyframes welcomeAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* HEADER */
 header {
-  text-align:center;
-  padding:48px 20px 25px;
-  background:linear-gradient(135deg,#fff1f5,#f9dfe8,#fff7fa);
+  text-align: center;
+  padding: 48px 20px 25px;
+  background: linear-gradient(135deg,#fff1f5,#f9dfe8,#fff7fa);
 }
+
 .logo {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(42px,7vw,68px);
-  font-weight:600;
-  color:var(--heading);
-  letter-spacing:2px;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(42px,7vw,68px);
+  font-weight: 600;
+  color: var(--heading);
+  letter-spacing: 2px;
 }
+
 .header-subtitle {
-  margin-top:7px;
-  font-size:9px;
-  letter-spacing:5px;
-  color:#b58b99;
+  margin-top: 7px;
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: #b58b99;
 }
+
 .language-select {
-  display:block;
-  margin:18px auto 0;
-  padding:8px 16px;
-  border:1px solid #e7c8d3;
-  border-radius:25px;
-  background:rgba(255,255,255,.8);
-  color:var(--heading);
-  font-family:'Poppins',sans-serif;
-  font-size:11px;
-  cursor:pointer;
-  outline:none;
+  display: block;
+  margin: 18px auto 0;
+  padding: 8px 16px;
+  border: 1px solid #e7c8d3;
+  border-radius: 25px;
+  background: rgba(255,255,255,.8);
+  color: var(--heading);
+  font-family: 'Poppins',sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  outline: none;
 }
 
 /* NAVIGATION */
-.site-nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px 27px;
-  padding:17px 12px;
-  background:#fff9fb;
-  border-bottom:1px solid #f1dce4;
-}
-.site-nav a {
-  color:#9b7180;
-  text-decoration:none;
-  font-size:10px;
-  letter-spacing:1.2px;
-  transition:.3s;
-}
-.site-nav a:hover {color:#805867}
-
-/* GENERAL SECTION TITLES */
-.section-heading {
-  text-align:center;
-  padding:55px 15px 30px;
-}
-.section-heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(35px,5vw,49px);
-  font-weight:500;
-  color:var(--heading);
-}
-.section-heading p {
-  margin-top:8px;
-  font-size:9px;
-  letter-spacing:3px;
-  color:#b58b99;
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 18px 12px;
+  background: #fffafd;
+  border-bottom: 1px solid #f1dce4;
 }
 
-/* FILTER BUTTONS */
+nav a {
+  color: var(--heading);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: color .3s;
+}
+
+nav a:hover { color: var(--dark-pink); }
+
+/* SECTION TITLES */
+.section-title {
+  text-align: center;
+  padding: 45px 15px 25px;
+}
+
+.section-title h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(35px,5vw,48px);
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.section-title p {
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b58b99;
+}
+
+/* FILTERS */
 .filters {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-  padding:0 15px 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto 30px;
+  padding: 0 15px;
 }
+
 .filter-btn {
-  border:1px solid #e7c8d3;
-  border-radius:30px;
-  padding:10px 22px;
-  background:#fff;
-  color:#9b7180;
-  font-family:'Poppins',sans-serif;
-  font-size:10px;
-  letter-spacing:1px;
-  cursor:pointer;
-  transition:.3s;
+  border: 1px solid #e7c8d3;
+  border-radius: 25px;
+  background: white;
+  color: var(--heading);
+  padding: 9px 19px;
+  font-family: 'Poppins',sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all .3s ease;
 }
+
 .filter-btn:hover,
 .filter-btn.active {
-  background:#b77f91;
-  color:#fff;
-  border-color:#b77f91;
+  background: var(--dark-pink);
+  color: white;
+  border-color: var(--dark-pink);
 }
 
-/* PRODUCT GRID */
+/* PRODUCTS */
 .menu {
-  width:min(1180px,92%);
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:28px 23px;
+  width: min(1180px,92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 28px 23px;
 }
+
 .product {
-  min-width:0;
-  text-align:center;
-  background:#fff;
-  border:1px solid rgba(224,190,201,.55);
-  border-radius:10px;
-  padding:12px 12px 18px;
-  box-shadow:0 5px 22px rgba(170,115,135,.08);
-  transition:box-shadow .35s,border-color .35s,transform .35s;
-  animation:cardAppear .7s ease both;
+  min-width: 0;
+  text-align: center;
+  background: white;
+  border: 1px solid rgba(224,190,201,.55);
+  border-radius: 10px;
+  padding: 12px 12px 18px;
+  box-shadow: 0 5px 22px rgba(170,115,135,.08);
+  transition: .35s ease;
+  animation: cardAppear .7s ease both;
 }
+
 .product:hover {
-  box-shadow:0 10px 28px rgba(170,115,135,.15);
-  border-color:rgba(210,165,182,.8);
-  transform:translateY(-3px);
+  box-shadow: 0 10px 28px rgba(170,115,135,.15);
+  border-color: rgba(210,165,182,.8);
+  transform: translateY(-4px);
 }
+
 @keyframes cardAppear {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.product.hidden {display:none}
+
 .product-image-wrap {
-  width:100%;
-  aspect-ratio:1/1;
-  overflow:hidden;
-  background:#fff7fa;
-  border-radius:5px;
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: #fff7fa;
+  border-radius: 5px;
 }
+
 .product-image {
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  border-radius:5px;
-  animation:tinyMove 7s ease-in-out infinite;
-  transition:filter .4s;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 5px;
+  animation: tinyImageMove 7s ease-in-out infinite;
+  transition: filter .4s ease;
 }
-@keyframes tinyMove {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-2px)}
+
+@keyframes tinyImageMove {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
-.product:nth-child(3n) .product-image {animation-delay:1.5s}
-.product:nth-child(4n) .product-image {animation-delay:3s}
-.product:hover .product-image {filter:saturate(1.05)}
+
+.product:nth-child(3n) .product-image { animation-delay: 1.5s; }
+.product:nth-child(4n) .product-image { animation-delay: 3s; }
+
+.product:hover .product-image { filter: saturate(1.05); }
+
 .product-name {
-  font-family:'Cormorant Garamond',serif;
-  font-size:24px;
-  font-weight:600;
-  color:var(--heading);
-  margin-top:14px;
-  line-height:1.2;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--heading);
+  margin-top: 14px;
+  line-height: 1.2;
 }
+
 .product-price {
-  font-size:13px;
-  letter-spacing:1px;
-  color:var(--dark-pink);
-  margin-top:7px;
-  font-weight:500;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--dark-pink);
+  margin-top: 7px;
+  font-weight: 500;
 }
+
+.product.hidden { display: none; }
 
 /* INFORMATION SECTIONS */
 .info-section {
-  width:min(1000px,90%);
-  margin:75px auto;
-  padding:48px 35px;
-  text-align:center;
-  background:linear-gradient(135deg,#fff,#fff1f5);
-  border:1px solid #f0dce4;
-  border-radius:12px;
-  box-shadow:0 8px 30px rgba(170,115,135,.07);
+  width: min(950px,90%);
+  margin: 75px auto;
+  padding: 45px 35px;
+  text-align: center;
+  background: linear-gradient(135deg,#fff,#fff1f5);
+  border: 1px solid #f0dce4;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(170,115,135,.07);
 }
+
 .info-section h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(34px,5vw,47px);
-  font-weight:500;
-  color:var(--heading);
-  margin-bottom:17px;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(34px,5vw,46px);
+  font-weight: 500;
+  color: var(--heading);
+  margin-bottom: 18px;
 }
+
 .info-section p {
-  max-width:720px;
-  margin:0 auto;
-  font-size:13px;
-  line-height:2;
-  color:#876572;
-}
-.info-small {
-  color:#b77f91;
-  font-size:9px;
-  letter-spacing:3px;
-  margin-bottom:12px;
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--text);
 }
 
 /* WHY LOVE */
-.reasons {
-  width:min(1050px,90%);
-  margin:0 auto 75px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.reason {
-  text-align:center;
-  padding:30px 18px;
-  background:#fff;
-  border:1px solid #f0dce4;
-  border-radius:10px;
-  transition:.3s;
-}
-.reason:hover {transform:translateY(-5px)}
-.reason-icon {
-  font-size:27px;
-  margin-bottom:13px;
-  color:#c58fa1;
-}
-.reason h3 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  color:var(--heading);
-  margin-bottom:9px;
-}
-.reason p {
-  font-size:11px;
-  line-height:1.9;
-  color:#967684;
+.why-section {
+  width: min(1100px,92%);
+  margin: 75px auto;
 }
 
-/* SWEET MOMENTS */
-.moments {
-  width:min(1050px,90%);
-  margin:0 auto 75px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+.why-title {
+  text-align: center;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(34px,5vw,46px);
+  font-weight: 500;
+  color: var(--heading);
+  margin-bottom: 35px;
 }
-.moment {
-  overflow:hidden;
-  border-radius:9px;
-  aspect-ratio:1/1;
-  background:#fff;
-  box-shadow:0 5px 20px rgba(170,115,135,.1);
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
 }
-.moment img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:transform .8s ease;
+
+.why-card {
+  text-align: center;
+  padding: 32px 20px;
+  background: white;
+  border: 1px solid #f0dce4;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(170,115,135,.06);
+  transition: transform .3s ease;
 }
-.moment:hover img {transform:scale(1.04)}
+
+.why-card:hover { transform: translateY(-5px); }
+
+.why-icon {
+  font-size: 27px;
+  color: var(--dark-pink);
+  margin-bottom: 13px;
+}
+
+.why-card h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 25px;
+  color: var(--heading);
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--text);
+}
 
 /* CONTACT */
 .contact-info {
-  width:min(700px,90%);
-  margin:65px auto 45px;
-  padding:30px 20px;
-  text-align:center;
-  background:#fff7fa;
-  border-top:1px solid #f1dce4;
-  border-bottom:1px solid #f1dce4;
+  width: min(700px,90%);
+  margin: 65px auto 45px;
+  padding: 30px 20px;
+  text-align: center;
+  background: #fff7fa;
+  border-top: 1px solid #f1dce4;
+  border-bottom: 1px solid #f1dce4;
 }
+
 .contact-info a {
-  display:block;
-  color:var(--heading);
-  text-decoration:none;
-  font-size:11px;
-  letter-spacing:1.5px;
-  margin:12px 0;
-  transition:color .3s;
+  display: block;
+  color: var(--heading);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin: 12px 0;
+  transition: color .3s ease;
 }
-.contact-info a:hover {color:var(--dark-pink)}
+
+.contact-info a:hover { color: var(--dark-pink); }
 
 /* FOOTER */
 footer {
-  text-align:center;
-  padding:25px 15px 35px;
-  background:#f9e8ee;
-  color:#a77d8b;
-  font-family:'Cormorant Garamond',serif;
-  font-size:18px;
-  letter-spacing:1px;
+  text-align: center;
+  padding: 25px 15px 35px;
+  background: #f9e8ee;
+  color: #a77d8b;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 18px;
+  letter-spacing: 1px;
 }
 
 /* RESPONSIVE */
-@media(max-width:1024px) {
-  .menu {grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:1024px) {
+  .menu { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
 }
-@media(max-width:850px) {
-  .menu {grid-template-columns:repeat(2,minmax(0,1fr));width:92%;gap:17px}
-  .product {padding:9px 9px 15px}
-  .product-name {font-size:22px}
-  .reasons {grid-template-columns:1fr}
+
+@media (max-width:850px) {
+  .menu { grid-template-columns: repeat(2,minmax(0,1fr)); width: 92%; gap: 17px; }
+  .product { padding: 9px 9px 15px; }
+  .product-name { font-size: 22px; }
+  .why-grid { grid-template-columns: 1fr; }
 }
-@media(max-width:480px) {
-  header {padding:35px 15px 25px}
-  .menu {width:94%;gap:12px}
-  .product {padding:7px 7px 13px}
-  .product-name {font-size:20px;margin-top:10px}
-  .product-price {font-size:12px}
-  .section-heading {padding:35px 12px 25px}
-  .section-heading p {font-size:8px;letter-spacing:2px}
-  .contact-info {margin-top:45px}
-  .info-section {padding:35px 20px}
-  .info-section p {font-size:12px}
-  .moments {grid-template-columns:repeat(2,1fr);gap:10px}
-  .site-nav {gap:10px 16px}
+
+@media (max-width:480px) {
+  header { padding: 35px 15px 25px; }
+  nav { gap: 13px; }
+  nav a { font-size: 9px; }
+  .menu { width: 94%; gap: 12px; }
+  .product { padding: 7px 7px 13px; }
+  .product-name { font-size: 20px; margin-top: 10px; }
+  .product-price { font-size: 12px; }
+  .section-title { padding: 30px 12px 25px; }
+  .section-title p { font-size: 8px; letter-spacing: 2px; }
+  .info-section { padding: 32px 20px; margin: 50px auto; }
+  .info-section p { font-size: 12px; }
+  .contact-info { margin-top: 45px; }
 }
-@media(prefers-reduced-motion:reduce) {
-  body::before,.product-image,.welcome-content {animation:none!important}
-  * {scroll-behavior:auto!important;transition:none!important}
+
+@media (prefers-reduced-motion:reduce) {
+  body::before,.product-image,.welcome-content { animation: none !important; }
+  * { scroll-behavior: auto !important; }
 }
 </style>
 </head>
@@ -446,21 +475,21 @@ footer {
 </header>
 
 <!-- NAVIGATION -->
-<nav class="site-nav">
-  <a href="#menuSection" data-i18n="navMenu">MENU</a>
-  <a href="#aboutMochi" data-i18n="navMochi">WHAT IS MOCHI?</a>
-  <a href="#ourStory" data-i18n="navStory">OUR STORY</a>
-  <a href="#whyUs" data-i18n="navWhy">WHY US</a>
+<nav>
+  <a href="#menu" data-i18n="navMenu">MENU</a>
+  <a href="#what-is-mochi" data-i18n="navMochi">WHAT IS MOCHI?</a>
+  <a href="#our-story" data-i18n="navStory">OUR STORY</a>
+  <a href="#why-us" data-i18n="navWhy">WHY US</a>
   <a href="#contact" data-i18n="navContact">CONTACT</a>
 </nav>
 
 <!-- MENU TITLE -->
-<section class="section-heading" id="menuSection">
+<section class="section-title" id="menu">
   <h2 data-i18n="menuTitle">Our Sweet Menu</h2>
   <p data-i18n="menuSubtitle">A LITTLE SWEETNESS FOR EVERY MOMENT</p>
 </section>
 
-<!-- FILTERS -->
+<!-- FILTER BUTTONS -->
 <div class="filters">
   <button class="filter-btn active" data-filter="all" data-i18n="filterAll">All Mochi</button>
   <button class="filter-btn" data-filter="premium" data-i18n="filterPremium">Premium Mochi</button>
@@ -601,76 +630,42 @@ footer {
 </main>
 
 <!-- WHAT IS MOCHI -->
-<section class="info-section" id="aboutMochi">
-  <div class="info-small" data-i18n="mochiSmall">A LITTLE TASTE OF JAPAN</div>
+<section class="info-section" id="what-is-mochi">
   <h2 data-i18n="mochiTitle">What Is Mochi?</h2>
   <p data-i18n="mochiText">
-    Mochi is a traditional Japanese sweet known for its soft, delicate and chewy texture. It is made from special rice dough and can be enjoyed with a variety of delicious fillings and flavors. Every bite is a little moment of sweetness.
+    Mochi is a soft and delicate Japanese-inspired dessert with a beautifully chewy texture and a delicious sweet filling inside. Every bite brings together a gentle softness and a little moment of happiness.
   </p>
 </section>
 
 <!-- OUR STORY -->
-<section class="info-section" id="ourStory">
-  <div class="info-small" data-i18n="storySmall">OUR LITTLE WORLD</div>
+<section class="info-section" id="our-story">
   <h2 data-i18n="storyTitle">Our Story</h2>
   <p data-i18n="storyText">
-    Welcome to Yummy Sweet — a little place created for people who love beautiful and delicious moments. We believe that a sweet treat can make an ordinary day feel special. Explore our flavors, find your favorite and share a little happiness with someone you love.
+    Yummy Sweet was created with love for beautiful desserts and unforgettable sweet moments. We believe that every little treat can make an ordinary day feel special. Our mochi are made to bring sweetness, joy and a little happiness to your day.
   </p>
 </section>
 
-<!-- WHY YOU WILL LOVE -->
-<section id="whyUs">
-  <div class="section-heading">
-    <h2 data-i18n="whyTitle">Why You'll Love Our Mochi</h2>
-    <p data-i18n="whySubtitle">LITTLE DETAILS THAT MAKE SWEET MOMENTS</p>
-  </div>
+<!-- WHY YOU WILL LOVE OUR MOCHI -->
+<section class="why-section" id="why-us">
+  <h2 class="why-title" data-i18n="whyTitle">Why You'll Love Our Mochi</h2>
 
-  <div class="reasons">
-    <article class="reason">
-      <div class="reason-icon">♡</div>
-      <h3 data-i18n="reason1Title">Soft & Delicate</h3>
-      <p data-i18n="reason1Text">A lovely soft and chewy texture in every bite.</p>
-    </article>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">♡</div>
+      <h3 data-i18n="whyOneTitle">Soft & Delicate</h3>
+      <p data-i18n="whyOneText">A lovely soft texture that makes every bite special.</p>
+    </div>
 
-    <article class="reason">
-      <div class="reason-icon">✧</div>
-      <h3 data-i18n="reason2Title">Many Flavors</h3>
-      <p data-i18n="reason2Text">A variety of flavors so everyone can find a favorite.</p>
-    </article>
+    <div class="why-card">
+      <div class="why-icon">✧</div>
+      <h3 data-i18n="whyTwoTitle">Many Flavors</h3>
+      <p data-i18n="whyTwoText">Discover your favorite taste among our delicious flavors.</p>
+    </div>
 
-    <article class="reason">
-      <div class="reason-icon">♡</div>
-      <h3 data-i18n="reason3Title">Sweet Moments</h3>
-      <p data-i18n="reason3Text">A little treat to make your everyday moments sweeter.</p>
-    </article>
-  </div>
-</section>
-
-<!-- SWEET MOMENTS -->
-<section>
-  <div class="section-heading">
-    <h2 data-i18n="momentsTitle">Sweet Moments</h2>
-    <p data-i18n="momentsSubtitle">A LITTLE GALLERY OF SWEETNESS</p>
-  </div>
-
-  <div class="moments">
-    <div class="moment">
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-5.jpg?v=1796493081" alt="Caramel Mochi" loading="lazy">
-    </div>
-    <div class="moment">
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/945684770_1171935642232832_5918753170536300726_n.jpg?v=1796588618" alt="Blueberry Mochi" loading="lazy">
-    </div>
-    <div class="moment">
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/Unknown-8.jpg?v=1796494239" alt="Tiramisu Mochi" loading="lazy">
-    </div>
-    <div class="moment">
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/946171962_1500070448881563_5387510852385398808_n.jpg?v=1796500424" alt="Pistachio Mochi" loading="lazy">
-    </div>
-    <div class="moment">
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/940429031_2386532798845090_4566027322226595279_n.jpg?v=1796589265" alt="Raffaello Mochi" loading="lazy">
-    </div>
-    <div class="moment">
-      <img src="https://cdn.shopify.com/s/files/1/0615/3410/9760/files/940429030_1483983200493655_5030894371062041274_n.jpg?v=1796588618" alt="Raspberry Mochi" loading="lazy">
+    <div class="why-card">
+      <div class="why-icon">♡</div>
+      <h3 data-i18n="whyThreeTitle">Made With Love</h3>
+      <p data-i18n="whyThreeText">Every sweet moment deserves a little extra love.</p>
     </div>
   </div>
 </section>
@@ -692,175 +687,170 @@ footer {
 </footer>
 
 <script>
+/* TRANSLATIONS */
 const translations = {
   en: {
-    headerSubtitle:"MADE WITH LOVE",
-    welcomeSmall:"A LITTLE MOMENT OF SWEETNESS",
-    welcomeTitle:"Welcome to<br>Our Yummy Sweet",
-    welcomeBottom:"MADE WITH LOVE ♡",
-    navMenu:"MENU",
-    navMochi:"WHAT IS MOCHI?",
-    navStory:"OUR STORY",
-    navWhy:"WHY US",
-    navContact:"CONTACT",
-    menuTitle:"Our Sweet Menu",
-    menuSubtitle:"A LITTLE SWEETNESS FOR EVERY MOMENT",
-    filterAll:"All Mochi",
-    filterPremium:"Premium Mochi",
-    filterClassic:"Classic Mochi",
-    mochiSmall:"A LITTLE TASTE OF JAPAN",
-    mochiTitle:"What Is Mochi?",
-    mochiText:"Mochi is a traditional Japanese sweet known for its soft, delicate and chewy texture. It is made from special rice dough and can be enjoyed with a variety of delicious fillings and flavors. Every bite is a little moment of sweetness.",
-    storySmall:"OUR LITTLE WORLD",
-    storyTitle:"Our Story",
-    storyText:"Welcome to Yummy Sweet — a little place created for people who love beautiful and delicious moments. We believe that a sweet treat can make an ordinary day feel special. Explore our flavors, find your favorite and share a little happiness with someone you love.",
-    whyTitle:"Why You'll Love Our Mochi",
-    whySubtitle:"LITTLE DETAILS THAT MAKE SWEET MOMENTS",
-    reason1Title:"Soft & Delicate",
-    reason1Text:"A lovely soft and chewy texture in every bite.",
-    reason2Title:"Many Flavors",
-    reason2Text:"A variety of flavors so everyone can find a favorite.",
-    reason3Title:"Sweet Moments",
-    reason3Text:"A little treat to make your everyday moments sweeter.",
-    momentsTitle:"Sweet Moments",
-    momentsSubtitle:"A LITTLE GALLERY OF SWEETNESS",
-    callLabel:"CALL:",
-    instagramLabel:"INSTAGRAM:",
-    footerText:"Yummy Sweet — Made with Love ♡"
+    headerSubtitle: "MADE WITH LOVE",
+    welcomeSmall: "A LITTLE MOMENT OF SWEETNESS",
+    welcomeTitle: "Welcome to<br>Our Yummy Sweet",
+    welcomeBottom: "MADE WITH LOVE ♡",
+    navMenu: "MENU",
+    navMochi: "WHAT IS MOCHI?",
+    navStory: "OUR STORY",
+    navWhy: "WHY US",
+    navContact: "CONTACT",
+    menuTitle: "Our Sweet Menu",
+    menuSubtitle: "A LITTLE SWEETNESS FOR EVERY MOMENT",
+    filterAll: "All Mochi",
+    filterPremium: "Premium Mochi",
+    filterClassic: "Classic Mochi",
+    mochiTitle: "What Is Mochi?",
+    mochiText: "Mochi is a soft and delicate Japanese-inspired dessert with a beautifully chewy texture and a delicious sweet filling inside. Every bite brings together a gentle softness and a little moment of happiness.",
+    storyTitle: "Our Story",
+    storyText: "Yummy Sweet was created with love for beautiful desserts and unforgettable sweet moments. We believe that every little treat can make an ordinary day feel special. Our mochi are made to bring sweetness, joy and a little happiness to your day.",
+    whyTitle: "Why You'll Love Our Mochi",
+    whyOneTitle: "Soft & Delicate",
+    whyOneText: "A lovely soft texture that makes every bite special.",
+    whyTwoTitle: "Many Flavors",
+    whyTwoText: "Discover your favorite taste among our delicious flavors.",
+    whyThreeTitle: "Made With Love",
+    whyThreeText: "Every sweet moment deserves a little extra love.",
+    callLabel: "CALL:",
+    instagramLabel: "INSTAGRAM:",
+    footerText: "Yummy Sweet — Made with Love ♡"
   },
 
   hy: {
-    headerSubtitle:"ՊԱՏՐԱՍՏՎԱԾ ՍԻՐՈՎ",
-    welcomeSmall:"ՔԱՂՑՐՈՒԹՅԱՆ ՓՈՔՐԻԿ ՊԱՀ",
-    welcomeTitle:"Բարի գալուստ<br>Մեր Yummy Sweet",
-    welcomeBottom:"ՊԱՏՐԱՍՏՎԱԾ ՍԻՐՈՎ ♡",
-    navMenu:"ՄԵՆՅՈՒ",
-    navMochi:"Ի՞ՆՉ Է ՄՈՉԻՆ",
-    navStory:"ՄԵՐ ՄԱՍԻՆ",
-    navWhy:"ՄԵՐ ԱՌԱՎԵԼՈՒԹՅՈՒՆՆԵՐԸ",
-    navContact:"ԿԱՊ",
-    menuTitle:"Մեր քաղցր մենյուն",
-    menuSubtitle:"ՔԱՂՑՐՈՒԹՅՈՒՆ՝ ՅՈՒՐԱՔԱՆՉՅՈՒՐ ՊԱՀԻ ՀԱՄԱՐ",
-    filterAll:"Բոլոր մոչիները",
-    filterPremium:"Պրեմիում մոչի",
-    filterClassic:"Դասական մոչի",
-    mochiSmall:"ՃԱՊՈՆԱԿԱՆ ՔԱՂՑՐՈՒԹՅԱՆ ՀԱՄԸ",
-    mochiTitle:"Ի՞նչ է մոչին",
-    mochiText:"Մոչին ճապոնական ավանդական քաղցրավենիք է, որը հայտնի է իր նուրբ, փափուկ և ծամվող կառուցվածքով։ Այն պատրաստվում է հատուկ բրնձային խմորից և կարող է ունենալ տարբեր համեղ միջուկներ ու համեր։ Յուրաքանչյուր պատառը քաղցրության փոքրիկ պահ է։",
-    storySmall:"ՄԵՐ ՓՈՔՐԻԿ ԱՇԽԱՐՀԸ",
-    storyTitle:"Մեր պատմությունը",
-    storyText:"Բարի գալուստ Yummy Sweet։ Սա մի փոքրիկ անկյուն է այն մարդկանց համար, ովքեր սիրում են գեղեցիկ ու համեղ պահերը։ Մենք հավատում ենք, որ քաղցր հյուրասիրությունը կարող է սովորական օրը դարձնել յուրահատուկ։ Բացահայտիր մեր համերը, գտիր սիրելիդ և կիսվիր փոքրիկ ուրախությամբ հարազատներիդ հետ։",
-    whyTitle:"Ինչո՞ւ կսիրես մեր մոչին",
-    whySubtitle:"ՓՈՔՐԻԿ ՄԱՆՐԱՄԱՍՆԵՐ՝ ՔԱՂՑՐ ՊԱՀԵՐԻ ՀԱՄԱՐ",
-    reason1Title:"Նուրբ և փափուկ",
-    reason1Text:"Յուրաքանչյուր պատառում՝ հաճելի փափկություն և նուրբ կառուցվածք։",
-    reason2Title:"Բազմազան համեր",
-    reason2Text:"Տարբեր համեր, որպեսզի յուրաքանչյուրն իր սիրելին գտնի։",
-    reason3Title:"Քաղցր պահեր",
-    reason3Text:"Փոքրիկ հյուրասիրություն՝ առօրյադ ավելի քաղցր դարձնելու համար։",
-    momentsTitle:"Քաղցր պահեր",
-    momentsSubtitle:"ՔԱՂՑՐՈՒԹՅԱՆ ՓՈՔՐԻԿ ՊԱՏԿԵՐԱՍՐԱՀ",
-    callLabel:"ԶԱՆԳԱՀԱՐԵԼ՝",
-    instagramLabel:"INSTAGRAM՝",
-    footerText:"Yummy Sweet — Պատրաստված սիրով ♡"
+    headerSubtitle: "ՊԱՏՐԱՍՏՎԱԾ ՍԻՐՈՎ",
+    welcomeSmall: "ՔԱՂՑՐՈՒԹՅԱՆ ՓՈՔՐԻԿ ՊԱՀ",
+    welcomeTitle: "Բարի գալուստ<br>Մեր Yummy Sweet",
+    welcomeBottom: "ՊԱՏՐԱՍՏՎԱԾ ՍԻՐՈՎ ♡",
+    navMenu: "ՄԵՆՅՈՒ",
+    navMochi: "Ի՞ՆՉ Է ՄՈՉԻՆ",
+    navStory: "ՄԵՐ ՊԱՏՄՈՒԹՅՈՒՆԸ",
+    navWhy: "ՄԵՐ ՄԱՍԻՆ",
+    navContact: "ԿԱՊ",
+    menuTitle: "Մեր քաղցր մենյուն",
+    menuSubtitle: "ՔԱՂՑՐՈՒԹՅՈՒՆ՝ ՅՈՒՐԱՔԱՆՉՅՈՒՐ ՊԱՀԻ ՀԱՄԱՐ",
+    filterAll: "Բոլոր մոչիները",
+    filterPremium: "Պրեմիում մոչի",
+    filterClassic: "Դասական մոչի",
+    mochiTitle: "Ի՞նչ է մոչին",
+    mochiText: "Մոչին ճապոնական ոճով պատրաստվող նուրբ և փափուկ աղանդեր է՝ յուրահատուկ ծամվող խմորով և համեղ քաղցր միջուկով։ Յուրաքանչյուր պատառ փոքրիկ հաճույք է պարգևում։",
+    storyTitle: "Մեր պատմությունը",
+    storyText: "Yummy Sweet-ը ստեղծվել է գեղեցիկ աղանդերի և անմոռանալի քաղցր պահերի հանդեպ սիրով։ Մենք հավատում ենք, որ նույնիսկ փոքրիկ քաղցրավենիքը կարող է օրը դարձնել առանձնահատուկ։ Մեր մոչիները ստեղծված են քո օրը քաղցրությամբ և ուրախությամբ լցնելու համար։",
+    whyTitle: "Ինչու՞ կսիրես մեր մոչիները",
+    whyOneTitle: "Նուրբ և փափուկ",
+    whyOneText: "Հաճելի փափկություն, որը յուրաքանչյուր պատառը դարձնում է յուրահատուկ։",
+    whyTwoTitle: "Բազմաթիվ համեր",
+    whyTwoText: "Բացահայտիր քո սիրելի համը մեր համեղ տեսականու մեջ։",
+    whyThreeTitle: "Պատրաստված սիրով",
+    whyThreeText: "Յուրաքանչյուր քաղցր պահ արժանի է մի փոքր ավելի սիրո։",
+    callLabel: "ԶԱՆԳԱՀԱՐԵԼ՝",
+    instagramLabel: "INSTAGRAM՝",
+    footerText: "Yummy Sweet — Պատրաստված սիրով ♡"
   },
 
   ru: {
-    headerSubtitle:"СДЕЛАНО С ЛЮБОВЬЮ",
-    welcomeSmall:"МАЛЕНЬКИЙ МОМЕНТ СЛАДОСТИ",
-    welcomeTitle:"Добро пожаловать<br>в Our Yummy Sweet",
-    welcomeBottom:"СДЕЛАНО С ЛЮБОВЬЮ ♡",
-    navMenu:"МЕНЮ",
-    navMochi:"ЧТО ТАКОЕ МОТИ?",
-    navStory:"НАША ИСТОРИЯ",
-    navWhy:"ПОЧЕМУ МЫ",
-    navContact:"КОНТАКТЫ",
-    menuTitle:"Наше сладкое меню",
-    menuSubtitle:"НЕМНОГО СЛАДОСТИ ДЛЯ КАЖДОГО МОМЕНТА",
-    filterAll:"Все моти",
-    filterPremium:"Премиум моти",
-    filterClassic:"Классические моти",
-    mochiSmall:"НЕМНОГО ЯПОНСКОГО ВКУСА",
-    mochiTitle:"Что такое моти?",
-    mochiText:"Моти — это традиционная японская сладость с нежной, мягкой и тягучей текстурой. Её готовят из особого рисового теста и сочетают с разнообразными вкусными начинками и ароматами. Каждый кусочек — маленький сладкий момент.",
-    storySmall:"НАШ МАЛЕНЬКИЙ МИР",
-    storyTitle:"Наша история",
-    storyText:"Добро пожаловать в Yummy Sweet — маленькое место для тех, кто любит красивые и вкусные моменты. Мы верим, что сладкое угощение может сделать обычный день особенным. Откройте для себя наши вкусы, найдите любимый и поделитесь маленькой радостью с близкими.",
-    whyTitle:"Почему вам понравятся наши моти",
-    whySubtitle:"МАЛЕНЬКИЕ ДЕТАЛИ ДЛЯ СЛАДКИХ МОМЕНТОВ",
-    reason1Title:"Нежные и мягкие",
-    reason1Text:"Приятная мягкая и тягучая текстура в каждом кусочке.",
-    reason2Title:"Разнообразие вкусов",
-    reason2Text:"Разные вкусы, чтобы каждый мог найти свой любимый.",
-    reason3Title:"Сладкие моменты",
-    reason3Text:"Маленькое угощение, которое сделает каждый день слаще.",
-    momentsTitle:"Сладкие моменты",
-    momentsSubtitle:"МАЛЕНЬКАЯ ГАЛЕРЕЯ СЛАДОСТЕЙ",
-    callLabel:"ЗВОНИТЕ:",
-    instagramLabel:"INSTAGRAM:",
-    footerText:"Yummy Sweet — Сделано с любовью ♡"
+    headerSubtitle: "СДЕЛАНО С ЛЮБОВЬЮ",
+    welcomeSmall: "МАЛЕНЬКИЙ МОМЕНТ СЛАДОСТИ",
+    welcomeTitle: "Добро пожаловать<br>в Our Yummy Sweet",
+    welcomeBottom: "СДЕЛАНО С ЛЮБОВЬЮ ♡",
+    navMenu: "МЕНЮ",
+    navMochi: "ЧТО ТАКОЕ МОТИ?",
+    navStory: "НАША ИСТОРИЯ",
+    navWhy: "ПОЧЕМУ МЫ",
+    navContact: "КОНТАКТЫ",
+    menuTitle: "Наше сладкое меню",
+    menuSubtitle: "НЕМНОГО СЛАДОСТИ ДЛЯ КАЖДОГО МОМЕНТА",
+    filterAll: "Все моти",
+    filterPremium: "Премиум моти",
+    filterClassic: "Классические моти",
+    mochiTitle: "Что такое моти?",
+    mochiText: "Моти — это нежный японский десерт с мягкой, слегка тягучей текстурой и вкусной сладкой начинкой внутри. Каждый кусочек дарит маленький момент счастья.",
+    storyTitle: "Наша история",
+    storyText: "Yummy Sweet создан с любовью к красивым десертам и незабываемым сладким моментам. Мы верим, что даже маленькое угощение может сделать обычный день особенным. Наши моти созданы, чтобы наполнить твой день сладостью и радостью.",
+    whyTitle: "Почему тебе понравятся наши моти",
+    whyOneTitle: "Нежные и мягкие",
+    whyOneText: "Приятная мягкая текстура делает каждый кусочек особенным.",
+    whyTwoTitle: "Много вкусов",
+    whyTwoText: "Найди свой любимый вкус среди нашего разнообразия.",
+    whyThreeTitle: "Сделано с любовью",
+    whyThreeText: "Каждый сладкий момент заслуживает немного больше любви.",
+    callLabel: "ЗВОНИТЕ:",
+    instagramLabel: "INSTAGRAM:",
+    footerText: "Yummy Sweet — Сделано с любовью ♡"
   }
 };
 
+/* PRODUCT NAME TRANSLATIONS */
 const productNames = {
-  "Caramel":{hy:"Կարամել",ru:"Карамель"},
-  "Blueberry":{hy:"Հապալաս",ru:"Черника"},
-  "Tiramisu":{hy:"Տիրամիսու",ru:"Тирамису"},
-  "Pistachio":{hy:"Պիստակ",ru:"Фисташка"},
-  "Nutella":{hy:"Նուտելլա",ru:"Нутелла"},
-  "Raffaello":{hy:"Ռաֆայելլո",ru:"Рафаэлло"},
-  "Cherry":{hy:"Բալ",ru:"Вишня"},
-  "Vanil":{hy:"Վանիլ",ru:"Ваниль"},
-  "Lemon":{hy:"Կիտրոն",ru:"Лимон"},
-  "Cookie":{hy:"Քուքի",ru:"Печенье"},
-  "Oreo":{hy:"Օրեո",ru:"Орео"},
-  "Berry Mix":{hy:"Հատապտուղների միքս",ru:"Ягодный микс"},
-  "Bubble Gum":{hy:"Բաբլ Գամ",ru:"Бабл-гам"},
-  "Strawberry Cheesecake":{hy:"Ելակով չիզքեյք",ru:"Клубничный чизкейк"},
-  "Mango Passionfruit":{hy:"Մանգո և մարակույա",ru:"Манго и маракуйя"},
-  "Raspberry":{hy:"Ազնվամորի",ru:"Малина"}
+  "Caramel": { hy: "Կարամել", ru: "Карамель" },
+  "Blueberry": { hy: "Հապալաս", ru: "Черника" },
+  "Tiramisu": { hy: "Տիրամիսու", ru: "Тирамису" },
+  "Pistachio": { hy: "Պիստակ", ru: "Фисташка" },
+  "Nutella": { hy: "Նուտելլա", ru: "Нутелла" },
+  "Raffaello": { hy: "Ռաֆայելլո", ru: "Рафаэлло" },
+  "Cherry": { hy: "Բալ", ru: "Вишня" },
+  "Vanil": { hy: "Վանիլ", ru: "Ваниль" },
+  "Lemon": { hy: "Կիտրոն", ru: "Лимон" },
+  "Cookie": { hy: "Քուքի", ru: "Печенье" },
+  "Oreo": { hy: "Օրեո", ru: "Орео" },
+  "Berry Mix": { hy: "Հատապտուղների միքս", ru: "Ягодный микс" },
+  "Bubble Gum": { hy: "Բաբլ Գամ", ru: "Бабл-гам" },
+  "Strawberry Cheesecake": { hy: "Ելակով չիզքեյք", ru: "Клубничный чизкейк" },
+  "Mango Passionfruit": { hy: "Մանգո և մարակույա", ru: "Манго и маракуйя" },
+  "Raspberry": { hy: "Ազնվամորի", ru: "Малина" }
 };
 
+/* LANGUAGE SWITCHER */
 function changeLanguage(language) {
   const dictionary = translations[language] || translations.en;
+
   document.documentElement.lang = language;
 
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.getAttribute("data-i18n");
+
     if (dictionary[key] !== undefined) {
       element.innerHTML = dictionary[key];
     }
   });
 
   document.querySelectorAll(".product-name").forEach(element => {
-    const originalName = element.dataset.originalName || element.textContent.trim();
+    const originalName = element.dataset.originalName ||
+      element.textContent.trim();
+
     element.dataset.originalName = originalName;
+
     element.textContent = language === "en"
       ? originalName
-      : ((productNames[originalName] && productNames[originalName][language]) || originalName);
+      : ((productNames[originalName] &&
+          productNames[originalName][language]) || originalName);
   });
 
   document.querySelectorAll(".product-image").forEach(image => {
     const originalAlt = image.dataset.originalAlt || image.alt;
     image.dataset.originalAlt = originalAlt;
+
     const baseName = originalAlt.replace(/\s+Mochi$/i, "");
     const translated = productNames[baseName];
+
     image.alt = language === "en"
       ? originalAlt
       : ((translated && translated[language]) || baseName) + " Mochi";
   });
 
-  localStorage.setItem("yummySweetLanguage",language);
+  localStorage.setItem("yummySweetLanguage", language);
 }
 
-/* LANGUAGE */
 const languageSelect = document.getElementById("languageSelect");
-let savedLanguage = localStorage.getItem("yummySweetLanguage") || "en";
-if (!translations[savedLanguage]) savedLanguage = "en";
+const savedLanguage = localStorage.getItem("yummySweetLanguage") || "en";
+
 languageSelect.value = savedLanguage;
 changeLanguage(savedLanguage);
 
-languageSelect.addEventListener("change",function() {
+languageSelect.addEventListener("change", function() {
   changeLanguage(this.value);
 });
 
@@ -869,25 +859,33 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const products = document.querySelectorAll(".product");
 
 filterButtons.forEach(button => {
-  button.addEventListener("click",function() {
-    filterButtons.forEach(item => item.classList.remove("active"));
-    this.classList.add("active");
-
+  button.addEventListener("click", function() {
     const filter = this.dataset.filter;
+
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    this.classList.add("active");
 
     products.forEach(product => {
       const category = product.dataset.category;
-      product.classList.toggle("hidden",filter !== "all" && category !== filter);
+
+      if (filter === "all" || category === filter) {
+        product.classList.remove("hidden");
+      } else {
+        product.classList.add("hidden");
+      }
     });
   });
 });
 
-/* WELCOME — 2 SECONDS */
-window.addEventListener("load",function() {
+/* WELCOME SCREEN — 2 SECONDS */
+window.addEventListener("load", function() {
   setTimeout(function() {
     const welcome = document.getElementById("welcome-screen");
-    if (welcome) welcome.classList.add("hide");
-  },2000);
+
+    if (welcome) {
+      welcome.classList.add("hide");
+    }
+  }, 2000);
 });
 </script>
 
